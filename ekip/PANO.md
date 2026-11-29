@@ -1,8 +1,8 @@
 # Pano
 
-Son güncelleme: 2026-11-26
+Son güncelleme: 2026-11-29
 
-**Kısa cevap:** Borç bekçisi (`hooks/stop-debt-push.js`) 2026-09-19'dan beri yanlış kütük adını arıyordu, hiç devreye girmedi. Düzeltildi; ad artık tek kaynaktan geliyor. Makinede çalışması için sahip `setup-machine.js --uygula` çalıştırmalı.
+**Kısa cevap:** Kütük senkronu artık geçici GitHub hatalarında (502/503/504, zaman aşımı) üç kez yeniden deniyor (#213). Çift kayıt üretecek çağrılar yeniden denenmiyor. Aile projelerine bir sonraki çalışmada kendiliğinden gider.
 
 ## Departmanlar
 
@@ -27,6 +27,8 @@ Yok.
 - Ev kâğıdını ve kancaları tazele: `node setup/setup-machine.js --uygula` (#204 kuralı ve borç bekçisi düzeltmesi).
 
 ## Son bitenler
+
+- 2026-11-29 · Kütük senkronuna geçici hata yeniden denemesi (#213). Vaka: SNN-UI 504 ile kırmızı oldu. issue create, close/reopen yorumu ve label create yeniden denenmez. Gerçek 504 ile uçtan uca denenmedi.
 
 - 2026-11-26 · Borç bekçisi yanlış adı (`teknik-debt.md`) arıyordu; standart ada (`teknik-borc.md`) çevrildi, ad `debt-sync/lib/debt.js`'ten geliyor. Aile: 19 projenin 19'unda standart ad, eski ad 0.
 
