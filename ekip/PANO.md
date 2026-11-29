@@ -28,6 +28,8 @@ Yok.
 
 ## Son bitenler
 
+- 2026-11-29 · Node 20 uyarısı giderildi (#215): akışlar ve `ornek/` şablonları checkout/setup-node/setup-python@v7 (node24), `node-version: 24`. PR'ın CI'ında uyarı yok. Projelere daha önce kopyalanmış şablonlar eski sürümde kalır.
+
 - 2026-11-29 · Kütük senkronuna geçici hata yeniden denemesi (#213). Vaka: SNN-UI 504 ile kırmızı oldu. issue create, close/reopen yorumu ve label create yeniden denenmez. Gerçek 504 ile uçtan uca denenmedi.
 
 - 2026-11-26 · Borç bekçisi yanlış adı (`teknik-debt.md`) arıyordu; standart ada (`teknik-borc.md`) çevrildi, ad `debt-sync/lib/debt.js`'ten geliyor. Aile: 19 projenin 19'unda standart ad, eski ad 0.
