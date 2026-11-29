@@ -27,18 +27,18 @@ jobs:
       issues: write
     steps:
       - name: Proje deposunu al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Ortak senkron betiğini al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: sinanbocek/SNN-Standartlar
           ref: ${{ inputs.standards_ref }}
           path: .snn-standartlar
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Kütüğü GitHub'a aynala
         env:

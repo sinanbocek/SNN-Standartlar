@@ -28,13 +28,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: "PR sürümünü al"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       # Ara klasörler depo ağacının DIŞINDA tutulur. Neden (2026-09-19'da ölçüldü):
       # içeride olunca "cp -r ." kendi ara klasörlerini de kopyalıyordu ve bu depo
