@@ -12,6 +12,7 @@ const { execFileSync } = require('child_process');
 const { parseDebts, parseArchiveIds, setIssueNumber } = require('./lib/debt');
 const { plan } = require('./lib/sync-plan');
 const kota = require('./lib/quota');
+const { withRetry } = require('./lib/retry');
 
 const OPEN_FILE = path.join('docs', 'teknik-borc.md');
 const ARCHIVE_FILE = path.join('docs', 'teknik-borc-arsiv.md');
@@ -21,9 +22,14 @@ const boardTitle = (repoName) => `${repoName} · Teknik Borç`;
 const CI = process.argv.includes('--ci');
 
 // Board çağrıları PROJECT_TOKEN ile, geri kalanı GH_TOKEN / gh oturumu ile
-function gh(args, { project = false } = {}) {
+// Geçici hatada (502/503/504, zaman aşımı) yeniden dener. Yan etkisi çift kayıt üretecek çağrılar { retry: false } ile çağrılır:
+// 504 dönse bile işlem GitHub'da yapılmış olabilir (çift issue, çift yorum, "already exists").
+const waitMs = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+function gh(args, { project = false, retry = true } = {}) {
   const env = project && process.env.PROJECT_TOKEN ? { ...process.env, GH_TOKEN: process.env.PROJECT_TOKEN } : process.env;
-  return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env }).trim();
+  const run = () => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env }).trim();
+  // Kayıtta yalnız alt komut adı yazılır; gövde ve anahtar yazılmaz
+  return withRetry(run, { label: `gh ${args.slice(0, 2).join(' ')}`, retry, wait: waitMs, log: (m) => console.error(m) });
 }
 const ghp = (args) => gh(args, { project: true });
 
@@ -133,11 +139,11 @@ function describe(a) {
 function apply(a, repo, openFile, board) {
   const R = ['-R', repo.full];
   if (a.type === 'label') {
-    gh(['label', 'create', a.label.name, ...R, '--color', a.label.color, '--description', a.label.description]);
+    gh(['label', 'create', a.label.name, ...R, '--color', a.label.color, '--description', a.label.description], { retry: false });
   } else if (a.type === 'create') {
     const bodyFile = path.join(os.tmpdir(), `borc-${a.id}.md`);
     fs.writeFileSync(bodyFile, a.body);
-    const url = gh(['issue', 'create', ...R, '--title', a.title, '--body-file', bodyFile, ...a.labels.flatMap((l) => ['--label', l])]);
+    const url = gh(['issue', 'create', ...R, '--title', a.title, '--body-file', bodyFile, ...a.labels.flatMap((l) => ['--label', l])], { retry: false });
     const number = Number(url.split('/').pop());
     a.createdNumber = number;
     if (!CI) writeBack(openFile, a.id, number);
@@ -148,10 +154,10 @@ function apply(a, repo, openFile, board) {
     gh(['issue', 'edit', String(a.number), ...R, '--title', a.title,
       ...a.addLabels.flatMap((l) => ['--add-label', l]), ...a.removeLabels.flatMap((l) => ['--remove-label', l])]);
   } else if (a.type === 'close') {
-    gh(['issue', 'close', String(a.number), ...R, '--reason', 'completed', '--comment', `${a.id} kütükte kapatıldı ve arşive taşındı (docs/teknik-borc-arsiv.md).`]);
+    gh(['issue', 'close', String(a.number), ...R, '--reason', 'completed', '--comment', `${a.id} kütükte kapatıldı ve arşive taşındı (docs/teknik-borc-arsiv.md).`], { retry: false });
     return `✓${ensureOnBoard(repo, board, a.number, 'closed')}`;
   } else if (a.type === 'reopen') {
-    gh(['issue', 'reopen', String(a.number), ...R, '--comment', `${a.id} kütükte hâlâ açık. Kapatmak için kaydı \`docs/teknik-borc-arsiv.md\`'ye taşıyın; GitHub'dan kapatmak yeterli değildir.`]);
+    gh(['issue', 'reopen', String(a.number), ...R, '--comment', `${a.id} kütükte hâlâ açık. Kapatmak için kaydı \`docs/teknik-borc-arsiv.md\`'ye taşıyın; GitHub'dan kapatmak yeterli değildir.`], { retry: false });
     return `✓${ensureOnBoard(repo, board, a.number, 'open')}`;
   } else if (a.type === 'writeback') {
     writeBack(openFile, a.id, a.number);
