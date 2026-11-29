@@ -36,14 +36,14 @@ jobs:
       contents: read
     steps:
       - name: Ortak görevliyi al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: sinanbocek/SNN-Standartlar
           ref: ${{ inputs.standards_ref }}
 
       # Node 24 = npm 11. npm 10 sabit etiketli git bağımlılığını (#v2.7.0 → #v3.2.0) kilit dosyasına işlemiyor ve
       # npm 11'in yazdığı libc satırlarını siliyor (2026-09-15 ölçümü: Gunum-Var PR açılamadı, Ihale/Portföy'de gürültü)
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
 
