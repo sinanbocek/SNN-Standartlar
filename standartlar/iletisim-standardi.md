@@ -65,6 +65,12 @@ Proje sahibinin terminali Windows PowerShell 5.1'dir. Ona çalıştırması içi
 - Kural yalnız sahibe verilen komutlar içindir. Asistanın kendi Bash aracında `&&` serbesttir.
 <!-- kullanici-talimati:bitir -->
 
+## Gözle onaylanan çıktı: son hâli göster, onaydan önce ilerleme (sahip kararı, 2026-11-30, #217)
+
+Sahibin gözle onaylayacağı çıktıda (video, ekran, belge) tur bitince son hâl tek başına gösterilir; kıyas ayrıca verilir. Sahip açıkça "tamam" demeden sonraki aşamaya (stile işleme, commit, PR) geçilmez. Onay, gösterilen ve sorulan şeyle sınırlıdır: bir parçaya verilen "evet" bütüne yayılmaz. `es-zamanli-calisma-standardi.md` madde 8'deki "tur bitince gönder" bu işlerde sahibin onayından sonra gelir.
+
+Vakalar: SNN-Games-Pulmaca 2026-11-18 (bir kelimenin sesine verilen onay bütün videonun onayı sayıldı; stil güncellendi, PR açıldı; sahip: "son hâli görmedim"). Furkan-Ambalaj-Teklif 2026-11-28 (ekran turlarla düzeltilirken her turdan sonra commit ve PR'a geçildi; sahip: "süreç tamamlanmadan PR'a geçme"). Bu bölüm ev kâğıdına kopyalanmaz (kelime bütçesi dolu); ajanın okuduğu yer bu standarttır.
+
 ## Nereden alındı
 
 - **Caveman'in "netlik" bölümü** (ASD-STE100 Basitleştirilmiş Teknik İngilizce): tek fikir tek cümle, 20 kelime sınırı, bir terime tek anlam, güvenlik uyarısında tam cümle.

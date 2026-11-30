@@ -33,14 +33,18 @@ npx shadcn@latest add @snn-ui/button
 
 Katalogdaki bileşenlerin listesi: SNN-UI `AI/katalog.md`.
 
-**Kural:** Yeni bir arayüz parçası (düğme, pencere, menü, sekme, form alanı) yazılmadan önce kataloğa bakılır. Varsa oradan kurulur. Yoksa yazılır ve SNN-UI'ye aday olarak bildirilir.
+**Kural:** Yeni bir arayüz parçası (düğme, pencere, menü, sekme, form alanı) yazılmadan önce kataloğa bakılır. Varsa model alınır ve projeye uyarlanır. Yoksa yazılır ve SNN-UI'ye aday olarak bildirilir.
+
+**Katalog ilham modelidir (sahip, 2026-11-30):** parça birebir kullanılmak zorunda değildir. Model alınır; projenin renklerine ve verisine göre uyarlanır, esnetilir. "Önce kataloğa bak" kuralı aynen geçerlidir: sıfırdan uydurmak yerine katalogdaki parça başlangıç noktasıdır. Esneme sınırı bu belgenin yasaklarıdır (amber yok, para, sayı ve tarih ABACUS'a bağlı) ve §2.2 görsel denetim uyarlanmış parçada da yapılır.
+
+*Vaka:* Furkan-Ambalaj-Teklif, 2026-11-29. "Katalogda olan olduğu gibi kullanılır" yorumu çıktı; sahip bu yorumu düzeltti. Tek proje, sahip kararı.
 
 **Kapsam (sahip, 2026-10-14):**
 
 | Durum | Ne yapılır |
 |---|---|
 | Yeni proje | SNN-UI baştan kurulur (aksi söylenmedikçe) |
-| Devam eden projede yeni ekran ya da yeni parça | Katalogdan alınır; projenin mevcut renklerine bağlanır |
+| Devam eden projede yeni ekran ya da yeni parça | Katalogdaki parça model alınır; projenin mevcut renklerine ve verisine göre uyarlanır, esnetilir |
 | Devam eden projede çalışan ekran | Olduğu gibi kalır; sırf geçiş için dokunulmaz |
 
 Katalog güncellense de projedeki bileşen kendiliğinden değişmez; proje isterse `shadcn add --overwrite` ile günceller.
@@ -86,7 +90,7 @@ Bu kural SNN aile standardıdır (`SNN-Standartlar/standartlar/arayuz-standardi.
 1. Amber (sarı-turuncu) uyarı rengi kullanılmaz. Uyarı ve bilgi için mavi-gri, mavi ya da menekşe; gerçek hata için kırmızı.
 2. Projenin kendi renk kararı varsa o projenin kuralı önce gelir.
 3. Arayüz parçası yazmadan önce SNN-UI kataloğuna bak (`@snn-ui/<ad>`, liste: SNN-UI `AI/katalog.md`). Yoksa yaz, SNN-UI'ye aday bildir.
-4. Yeni projede SNN-UI baştan kurulur. Devam eden projede yalnız yeni parça katalogdan gelir; çalışan ekrana dokunulmaz.
+4. Yeni projede SNN-UI baştan kurulur. Devam eden projede yalnız yeni parça katalogdan uyarlanır; çalışan ekrana dokunulmaz.
 5. Arc MCP kullanılmaz. Arc Pro kodu okunmaz, kopyalanmaz; istenen Pro bileşenin işlevi tarif edilip sıfırdan yazılır (§2.1).
 <!-- kullanici-talimati:bitir -->
 
