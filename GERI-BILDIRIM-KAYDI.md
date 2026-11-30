@@ -34,6 +34,34 @@ Bunlar `standartlar/olcum-standardi.md`'nin talep tarafındaki karşılığıdı
 ## Kararlar
 
 
+### 2026-11-30 · SNN-UI kataloğu ilham modelidir, birebir kullanılmak zorunda değil (talep yok; bellek derleme 2026-11-30 notu) — **KABUL (sahip kararı)**
+
+- **Kimden:** Furkan-Ambalaj-Teklif projesinin belleği (bellek derleme raporu 2026-11-30, `docs/bellek-derleme/2026-11-30.md` bölüm "İzlemede (tek proje)"). Issue açılmadı; derleme "sahip kural isterse `standart-talep` ile girmeli" dedi. Sahip aynı gün sohbette kuralı kalıcı yapma kararını verdi ("TAMAM BUNLARI KALICI HALE GETİRELİM").
+- **Karar sahibindir.** Dört şart değerlendirmesi aşağıda kayıt içindir; sonuç kabul.
+- **Dört şart:**
+  1. Gerçek olay: **var, tek proje.** Furkan-Ambalaj-Teklif, 2026-11-29: "katalogda olan olduğu gibi kullanılır" yorumu çıktı, sahip düzeltti. Not dosyası (`snn-ui-ilham-modeli.md`) bu işte açılıp okunmadı; olay bellek derleme raporunun aktardığı biçimdir.
+  2. Ölçülmüş çıktı: **yok.** Yorumun kaç projede yapıldığı, uyarlamanın görsel sonucu ölçülmedi.
+  3. Denenmiş alternatif: **projede çözülmüş, ailede değil.** Proje kendi notuna yazdı; başka proje aynı yorumu yapabilir. Standartta "Varsa oradan kurulur" ve "Katalogdan alınır" ifadeleri bu yorumu besliyordu.
+  4. Kaç projeyi etkiliyor: **1 projede görüldü; aile geneli ölçülmedi.** Kural SNN-UI kullanan her projeye dokunur; ölçülmedi.
+- **Karar:** kabul. `standartlar/arayuz-standardi.md` §2: "Varsa oradan kurulur" cümlesi "Varsa model alınır ve projeye uyarlanır" oldu; "Katalog ilham modelidir" paragrafı ve tarihli vaka eklendi; kapsam tablosundaki "Katalogdan alınır" satırı "model alınır; renklerine ve verisine göre uyarlanır, esnetilir" oldu. "Önce kataloğa bak" kuralı aynen kalır. Esneme sınırı: bu belgenin yasakları (amber, ABACUS) ve §2.2 görsel denetim.
+- **Ev kâğıdı:** işaretli bölüm madde 4'te tek kelime değişti: "katalogdan gelir" yerine "katalogdan uyarlanır". Kelime sayısı değişmedi: toplam 1199, sınır 1200 (`setup-machine.test.js` yeşil). "Model alınır, esnetilir" ifadesinin tamamı ev kâğıdına sığmadı; ayrıntı gövdededir. Makine için `node setup/setup-machine.js --uygula`.
+- **Ölçülmedi:** ev kâğıdındaki tek kelimenin ("uyarlanır") ajanın "olduğu gibi" okumasını gerçekten önlediği; öteki projelerin bellek notlarında aynı yorum bulunup bulunmadığı.
+- **Commit ve PR:** Genel Müdür'de.
+
+### 2026-11-30 · Gözle onaylanan çıktıda son hâli göster, onaydan önce ilerleme (#217) — **KABUL (sahip kararı)**
+
+- **Kimden:** haftalık bellek derleme görevi (2026-11-30, `docs/bellek-derleme/2026-11-30.md` §1), issue #217. Sahip aynı gün sohbette kuralı kalıcı yapma kararını verdi ("TAMAM BUNLARI KALICI HALE GETİRELİM").
+- **Karar sahibindir.** Dört şart değerlendirmesi aşağıda kayıt içindir; sonuç kabul.
+- **Dört şart:**
+  1. Gerçek olay: **var, iki proje, iki bağımsız vaka.** SNN-Games-Pulmaca 2026-11-18 (bir kelimenin sesine verilen onay bütün videonun onayı sayıldı; stil güncellendi, PR açıldı; sahip: son hâli görmedim). Furkan-Ambalaj-Teklif 2026-11-28 (ekran turlarla düzeltilirken her turdan sonra commit ve PR'a geçildi; sahip: süreç tamamlanmadan PR'a geçme). Notlar bu işte açılıp okunmadı; vakalar #217'nin ve derleme raporunun aktardığı biçimdir. Akraba not (`ders-onayli-sablon.md`, Pulmaca, 2026-11-17: onaylı çıktı şablondur) kurala alınmadı.
+  2. Ölçülmüş çıktı: **yok.** Onaysız ilerlemenin kaç oturumda yaşandığı sayılmadı; yalnız iki not. Kural makineyle zorlanamaz (çıktının "gözle onaylanan" olup olmadığını makine bilemez).
+  3. Denenmiş alternatif: **kısmen.** Her proje kendi bellek notuna yazdı (iki not). `es-zamanli-calisma-standardi.md` madde 8 "tur bitince gönder" der ve gözle onaylanan işte onayı beklemeyi söylemez; ikisi çelişmesin diye yeni bölümde madde 8'e atıf var (o dosyaya dokunulmadı).
+  4. Kaç projeyi etkiliyor: **2 projede görüldü; aile geneli ölçülmedi.** Video, ekran ya da belge üreten her proje kapsamda; kaçının üretmediği ölçülmedi.
+- **Karar:** kabul. `standartlar/iletisim-standardi.md` işaretli bölümün hemen altına "Gözle onaylanan çıktı: son hâli göster, onaydan önce ilerleme" bölümü eklendi (üç kural cümlesi, atıf, iki tarihli vaka). Issue'nın önerdiği üç madde birleştirildi; kıyasın ayrıca verilmesi korundu. "Son hâli onaylıyor musun diye açıkça sor" maddesi "açıkça 'tamam' demeden geçilmez" biçiminde yazıldı.
+- **Ev kâğıdı:** girmedi. Kelime bütçesi dolu (1199/1200) ve sahip yalnız standarda yazılmasını istedi. Sonuç: kural, standardı okuyan ajanda çalışır; her oturumda kendiliğinden okunmaz. Etkisi ölçülürse yer kararı yeniden açılabilir (`iletisim-standardi.md` "Nasıl ölçülür" bölümü).
+- **Ölçülmedi:** kuralın ajan davranışını değiştirdiği (yeni kural, gözlem yok); ev kâğıdında olmamasının kuralın okunmasını azaltıp azaltmadığı.
+- **Commit, PR, #217'ye yorum ve kapatma:** Genel Müdür'de.
+
 ### 2026-11-26 · Borç bekçisi yanlış dosya adını arıyordu: `teknik-debt.md` yerine `teknik-borc.md` — **KABUL (hata bildirimi; bir müşteri teklif sistemi projesinin oturumu)**
 
 - **Kimden:** Bir müşteri teklif sistemi projesinin oturumu, kurulum hazırlığında ortak depoların kanca kodunu salt okuma ile okurken buldu.
