@@ -24,13 +24,16 @@
     { "repo": "sinanbocek/SNN-UI", "dir": "SNN-UI", "public": true },
     { "repo": "sinanbocek/EGO-Gayrimenkul", "dir": "EGO-Gayrimenkul" },
     { "repo": "sinanbocek/SNN-Games-Bizim-Sube", "dir": "SNN-Games-Bizim-Sube" },
-    { "repo": "sinanbocek/SNN-Destek-Gundemi", "dir": "SNN-Destek-Gundemi" },
     { "repo": "sinanbocek/Furkan-Ambalaj-Teklif", "dir": "Furkan-Ambalaj-Teklif" }
   ],
   "excluded": [
     {
       "repo": "saidsurucu/ihale-mcp",
       "reason": "Ucuncu tarafin deposu; aile kod tabani degil. Uyum olculmez, taranmaz."
+    },
+    {
+      "repo": "sinanbocek/SNN-Destek-Gundemi",
+      "reason": "Proje 2026-11-30'da iptal edildi; depo arsiv olarak kalir, aileden cikarildi (proje sahibi karari). Uyum olculmez, taranmaz."
     }
   ]
 }
