@@ -2,6 +2,8 @@
 
 Bir değişiklik birleştirilmeden önce sorulan sorular. Her madde **evet/hayır** ile cevaplanır; hayır ise ya düzeltilir ya da kütüğe (`docs/teknik-borc.md`) kayıt açılır.
 
+> **Kim uygular:** kademe 3 değişiklikte (para, yetki kuralı, veritabanı göçü, canlı veri, geri alınamaz iş) Kalite Müdürü; kodu yazandan bağımsız, bu listeyi ve değişiklik farkını görür (`standartlar/bagimsiz-kod-denetimi-standardi.md`). Öteki değişikliklerde liste bugünkü gibi uygulanır: kodu yazan müdür ya da Genel Müdür. Yeni bir kural getirilmedi; uygulamada kimin uyguladığı ölçülmedi.
+>
 > Liste kısa tutulur: yalnız gerçek bir vakada yanmış konular buraya girer. Her maddenin yanında geldiği standart yazar.
 
 ## Girdi ve veri

@@ -4,7 +4,7 @@ Bu standart, bir projenin işini "Genel Müdür + müdürler" düzeniyle yürüt
 
 > **Bu bir ÇERÇEVEDİR, katı kalıp değildir.**
 > Her proje "Genel Müdür + müdürler" düzenini kendi ihtiyacına göre şekillendirir.
-> Standart ortak iskeleti ve ortak müdür adlarını verir. Zorunlu departman listesi ya da tek dosya düzeni dayatmaz.
+> Standart ortak iskeleti ve ortak müdür adlarını verir. Zorunlu departman listesi ya da tek dosya düzeni dayatmaz. Tek istisna: kademe 3 işi olan projede Kalite Müdürü (`bagimsiz-kod-denetimi-standardi.md`).
 > Hangi müdürün açılacağını proje seçer; açılan müdürün adı her projede aynıdır.
 
 ## Neden (vaka, 2026-11-09)
@@ -46,7 +46,7 @@ Bir görev her projede tek adla anılır. Proje hangi müdürü açacağını se
 
 - **Görünen ad:** `<Alan> Müdürü`, Türkçe. Örnek: "Yazılım Müdürü".
 - **Görev kartı:** `.claude/agents/<alan>-muduru.md`. Alan adı Türkçe harfsiz ve küçük harfle yazılır. Örnek: `yazilim-muduru.md`.
-- **Durum sütunu:** bugün kullanılıyorsa "kullanımda (N proje)", yoksa "öneri". Sayı, 2026-11-09 ölçümündeki 7 projeden alınmıştır.
+- **Durum sütunu:** bugün kullanılıyorsa "kullanımda (N proje)", yoksa "öneri"; Kalite Müdürü için "gerekli (kademe 3 işi olan projede)". Sayı, 2026-11-09 ölçümündeki 7 projeden alınmıştır.
 - **İşi sütunu:** tek cümle, görev sınırını gösterir. Kullanımdaki on iki ad için cümleler, projelerdeki kart tanımlarından (`description`) derlendi.
 
 | Görünen ad | Kart adı | İşi | Durum | Bunun yerine kullanılmaz |
@@ -63,7 +63,7 @@ Bir görev her projede tek adla anılır. Proje hangi müdürü açacağını se
 | İşletme Müdürü | `isletme-muduru` | Canlı servisin nöbetini tutar: duman testi, yedek, kesinti tatbikatı; dağıtmaz. | kullanımda (1 proje) | Operasyon Müdürü, Ops, SRE, Nöbet Müdürü |
 | Panel Müdürü | `panel-muduru` | Kontrol panelinin kodunu yazar ve düzeltir; ana kod katmanlarına dokunmaz. | kullanımda (1 proje) | Dashboard Müdürü, Kontrol Paneli Müdürü |
 | Otomasyon Müdürü | `otomasyon-muduru` | Otomatik giriş-çıkış motorlarını, tarama ve geriye dönük deneme (backtest) betiklerini yapar. | kullanımda (1 proje) | Automation Manager, Bot Müdürü |
-| Kalite Müdürü | `kalite-muduru` | Test planı yazar ve değişikliği gözden geçirir; testi koşturmak ve kodu düzeltmek Yazılım'ındır. | öneri | QA, Test Müdürü, Tester |
+| Kalite Müdürü | `kalite-muduru` | Test planı yazar ve değişikliği gözden geçirir; kademe 3 değişikliği (para, yetki kuralı, göç, canlı veri, geri alınamaz iş) kodu yazandan bağımsız, taze gözle denetler (`bagimsiz-kod-denetimi-standardi.md`); testi koşturmak ve kodu düzeltmek Yazılım'ındır. | gerekli (kademe 3 işi olan projede; kullanımda 0 proje, 2026-12-06) | QA, Test Müdürü, Tester |
 | Altyapı Müdürü | `altyapi-muduru` | Sunucu, bulut hesabı ve dağıtım ortamını kurar; sürüm Yayın'ın, canlı nöbet İşletme'nin işidir. | öneri | DevOps, Sistem Müdürü, Infrastructure Manager |
 | Ürün Müdürü | `urun-muduru` | Özellik önceliğini ve yol haritasını hazırlar; kod yazmaz. | öneri | Product Manager, Ürün Yöneticisi |
 | Araştırma Müdürü | `arastirma-muduru` | Piyasa, rakip ve kaynak taraması yapar, bulguyu kaynağıyla yazar; karar vermez. | öneri | Research Manager, Araştırmacı |
@@ -73,7 +73,7 @@ Bir görev her projede tek adla anılır. Proje hangi müdürü açacağını se
 | Uyum Müdürü | `uyum-muduru` | KVKK (Kişisel Verileri Koruma Kanunu), mağaza ve sözleşme kurallarına uygunluğu denetler ve not yazar. | öneri | Compliance Manager, Hukuk Müdürü |
 | Çeviri Müdürü | `ceviri-muduru` | Metni başka dile uyarlar (yerelleştirme); özgün metni değiştirmez. | öneri | Translator, Yerelleştirme Müdürü, Localization Manager |
 
-Tabloda 12 kullanımda, 9 öneri satırı vardır (21 satır). Bugün kullanılan adlardan yalnız Veri tabloda yok: SNN-Portfoy-Yonetimi, Veri kartını `veritabani-muduru` adına kendi oturumunda geçirir. Bunun takvimi yoktur.
+Tabloda 12 kullanımda, 1 gerekli (Kalite Müdürü), 8 öneri satırı vardır (21 satır). Bugün kullanılan adlardan yalnız Veri tabloda yok: SNN-Portfoy-Yonetimi, Veri kartını `veritabani-muduru` adına kendi oturumunda geçirir. Bunun takvimi yoktur.
 
 ### Karışabilecek çiftler
 
@@ -172,16 +172,17 @@ Bu standart başka kuralları tekrar etmez; bağ verir.
 
 - **"Kod yazmaz" okumayı yasaklamaz.** Küçük okuma ve sayım Genel Müdür'de kalır. Küçük işe müdür açılmaz (`alt-ajan-standardi.md` Kural 3).
 - **Güvenlik incelemesi müdüre verilmez.** Genel Müdür kendisi yapar (`alt-ajan-standardi.md` Kural 8).
+- **Kademe 3 denetimi** Kalite Müdürü'nün işidir ve kural `bagimsiz-kod-denetimi-standardi.md`'dedir; burada tekrar edilmez. Güvenlik incelemesi o denetimin yerine geçmez, ikisi birlikte sürer.
 - **Çelişkide aile standardı önce gelir.** Proje düzeni bir aile standardıyla çelişirse standart geçerlidir.
 
 ## Zorunlu değil, projeye bırakılan
 
 Aşağıdakilerin hiçbiri bu standartla dayatılmaz. Her proje kendi ihtiyacına göre seçer.
 
-- **Hangi müdürler açılır.** Kaç müdür olacağı ve hangi alanların açılacağı projenin kararıdır. Ad tablosu bir açılış listesi değildir; açılan müdür yalnız tablodaki adı taşır. "Neden" bölümündeki vaka tablosu ise yalnız ölçümdür.
+- **Hangi müdürler açılır.** Kaç müdür olacağı ve hangi alanların açılacağı projenin kararıdır; tek istisna, kademe 3 işi olan projede Kalite Müdürü'dür (`bagimsiz-kod-denetimi-standardi.md`). Ad tablosu bir açılış listesi değildir; açılan müdür yalnız tablodaki adı taşır. "Neden" bölümündeki vaka tablosu ise yalnız ölçümdür.
 - **Klasör düzeni ve durum dosyası adları.** `ekip/<ad>/` ya da `ekip/<ad>-muduru/` ya da başka bir düzen serbesttir. Görev kartı adı serbest değildir; "Ortak müdür adları" tablosundan gelir ("Bağımsız birimler" bölümündeki birim adı hariç).
 - **Bağımsız birim kurmak.** Müşteri İlişkileri isteğe bağlıdır; kurmayan proje bir şey yapmaz. Kuran proje kart adını ve yukarıdaki sınırları aynen alır, panel büyüklüğünü ve panele gitme ölçütünü kendi yöntem dosyasında yazar.
 - **Pano yapısı.** Tek sayfa mı, her müdüre ayrı durum dosyası mı, hangi başlıklar: proje seçer. Önemli olan durumun tek yerde bulunmasıdır.
 - **Genel Müdür'ün açılışta okuduğu dosyalar.** Hangi dosyaların okunacağını proje kendi rehberine yazar.
 
-Bu standart kapı (otomatik denetim), zorunlu geçiş ya da takvim getirmez. Mevcut projelere iş düşürmez, makineye bir şey kopyalamaz. Tek istisna: SNN-Portfoy-Yonetimi'nin Veri kartı `veritabani-muduru` adına geçer; bunu proje kendi oturumunda yapar. Düzenin kurulup kurulmayacağına ve ne zaman kurulacağına proje karar verir.
+Bu standart kapı (otomatik denetim), zorunlu geçiş ya da takvim getirmez. Mevcut projelere iş düşürmez, makineye bir şey kopyalamaz. İki istisna: (1) SNN-Portfoy-Yonetimi'nin Veri kartı `veritabani-muduru` adına geçer; bunu proje kendi oturumunda yapar. (2) Kademe 3 işi olan Genel Müdür düzenli proje Kalite Müdürü'nü açar ve kademe 3 yol listesini yazar (`bagimsiz-kod-denetimi-standardi.md`); bu da kapı ya da makine kopyası getirmez, projenin kendi oturumunda yapılır. Düzenin kurulup kurulmayacağına ve ne zaman kurulacağına proje karar verir.

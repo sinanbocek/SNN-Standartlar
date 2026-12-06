@@ -2,14 +2,14 @@
 
 Son güncelleme: 2026-12-06
 
-**Kısa cevap:** Talep #221 (bağımsız kod denetimi) için kaçak hata ölçüldü: iki ölçümde %3,5 ve %6,7. İki ağır vaka para ve ödeme yolunda. Sahip kararı: Gunum-Var'da yalnız kademe 3 için dört haftalık pilot. Tarif `docs/kalite-pilotu-kademe-3.md`. Pilot başlamadı; onu Gunum-Var'ın oturumu yürütür.
+**Kısa cevap:** Talep #221 kabul edildi (sahip kararı): kademe 3 değişiklikleri (para, yetki kuralı, göç, canlı veri, geri alınamaz iş) kodu yazandan bağımsız Kalite Müdürü denetler. Kural `standartlar/bagimsiz-kod-denetimi-standardi.md`. Pilot atlandı; yakalama oranı ölçülmeden kural oldu. Kural projelere kendiliğinden ulaşmıyor; yolu sahip kararı bekliyor.
 
 ## Departmanlar
 
 | Departman | Durum | En önemli açık iş | Sahip kararı bekleyen |
 |---|---|---|---|
 | Yazılım | Açık işi yok | Yok | 0 |
-| Belge | 1 açık talep | #221: pilot sayıları gelince standart yazılacak | 0 |
+| Belge | Açık talep yok | #221 kuralının projelere ulaşma yolu | 1 |
 | Ölçüm | 2 ölçüm sırada | Alt ajan bekçisi sayımı (vadesi geçti) | 0 |
 
 ## Birleşmeyi bekleyen PR'lar
@@ -20,18 +20,15 @@ Yok.
 
 ### Karar
 
-Yok.
+- #221 kuralı projelere nasıl ulaşsın: her proje kendi `ekip/genel-mudur.md` dosyasına atıf yazar, ya da ev kâğıdı sınırı yükseltilip tek satır eklenir.
 
 ### Elle
 
-- #221 pilotunu başlat: Gunum-Var'da oturum aç, `docs/kalite-pilotu-kademe-3.md` tarifini göster.
 - Ev kâğıdını ve kancaları tazele: `node setup/setup-machine.js --uygula` (#204 kuralı ve borç bekçisi düzeltmesi).
 
 ## Son bitenler
 
-- 2026-12-06 · #221 dört yan soru karara bağlandı (sahip): pilot Gunum-Var, model Sonnet · orta, kademe betiği pilot projesinde, kademe 3'te son söz sahipte. Pilot tarifi yazıldı.
-- 2026-12-06 · #221 kısmi kabul (sahip kararı): bağımsız göz yalnız kademe 3 (para, yetki kuralı, göç, canlı veri) için denenecek. Kademe 2 ajan denetimi kapsam dışı. Standart pilot sayılarından sonra yazılır.
-- 2026-12-06 · #221 madde 1: kaçak hata ölçümü (`docs/kacak-hata-olcumu.md`). İkinci ölçüm 3/86; birinci ölçüm 36/541, 27 PR'ı doğrulanmadı. Bağımsız gözün yakalama oranı ölçülmedi. Standart yazılmadı.
+- 2026-12-06 · #221 kabul (sahip kararı): bağımsız kod denetimi standardı yazıldı, kapsam yalnız kademe 3. Önce kaçak hata ölçüldü (`docs/kacak-hata-olcumu.md`: 3/86 ve 36/541; 36'nın 27'si doğrulanmadı). Sahip önce pilot dedi, aynı gün pilottan vazgeçti; pilot tarifi kaldırıldı. Kalite Müdürü kartı hiçbir projede yok.
 
 - 2026-11-29 · Node 20 uyarısı giderildi (#215): akışlar ve `ornek/` şablonları checkout/setup-node/setup-python@v7 (node24), `node-version: 24`. PR'ın CI'ında uyarı yok. Projelere daha önce kopyalanmış şablonlar eski sürümde kalır.
 
