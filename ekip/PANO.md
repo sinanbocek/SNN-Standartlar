@@ -24,12 +24,12 @@ Yok.
 
 ### Elle
 
-- Ev kâğıdını ve kancaları tazele: `node setup/setup-machine.js --uygula` (#221 satırı, #204 kuralı ve borç bekçisi düzeltmesi).
+Yok.
 
 ## Son bitenler
 
 - 2026-12-06 · #221 kabul (sahip kararı): bağımsız kod denetimi standardı yazıldı, kapsam yalnız kademe 3. Önce kaçak hata ölçüldü (`docs/kacak-hata-olcumu.md`: 3/86 ve 36/541; 36'nın 27'si doğrulanmadı). Sahip önce pilot dedi, aynı gün pilottan vazgeçti; pilot tarifi kaldırıldı. Kalite Müdürü kartı hiçbir projede yok.
-- 2026-12-06 · #221 dağıtımı (sahip kararı): ev kâğıdına tek satır, "Alt ajan açarken" madde 12. Toplam 1199 → 1228 kelime; sınır 1250 oldu (sayıyı Genel Müdür seçti).
+- 2026-12-06 · #221 dağıtımı (sahip kararı): ev kâğıdına tek satır, "Alt ajan açarken" madde 12. Toplam 1199 → 1228 kelime; sınır 1250 oldu (sayıyı Genel Müdür seçti). Sahip aynı gün makineye uyguladı; ev kâğıdı güncel, kanca testleri yeşil.
 
 - 2026-11-29 · Node 20 uyarısı giderildi (#215): akışlar ve `ornek/` şablonları checkout/setup-node/setup-python@v7 (node24), `node-version: 24`. PR'ın CI'ında uyarı yok. Projelere daha önce kopyalanmış şablonlar eski sürümde kalır.
 
