@@ -2,7 +2,7 @@
 
 Son güncelleme: 2026-12-06
 
-**Kısa cevap:** Talep #221 (bağımsız kod denetimi) için kaçak hata ölçüldü: iki ölçümde %3,5 ve %6,7. İki ağır vaka para ve ödeme yolunda. Pilot ve standart sahip kararını bekliyor.
+**Kısa cevap:** Talep #221 (bağımsız kod denetimi) için kaçak hata ölçüldü: iki ölçümde %3,5 ve %6,7. İki ağır vaka para ve ödeme yolunda. Sahip kararı: yalnız kademe 3 için pilot. Pilot başlamadı; dört yan soru açık.
 
 ## Departmanlar
 
@@ -20,7 +20,7 @@ Yok.
 
 ### Karar
 
-- #221: ölçümden sonra ne yapılsın (tam pilot, yalnız kademe 3, ya da önce makine kapısı) ve dört yan soru. Sorular `GERI-BILDIRIM-KAYDI.md` en üst girişte.
+- #221 pilotu için dört soru: kademe 3'te model, kademe betiğinin yeri, itirazda son söz, pilot projesi. Sorular ve öneriler `GERI-BILDIRIM-KAYDI.md` en üst girişte.
 
 ### Elle
 
@@ -28,6 +28,7 @@ Yok.
 
 ## Son bitenler
 
+- 2026-12-06 · #221 kısmi kabul (sahip kararı): bağımsız göz yalnız kademe 3 (para, yetki kuralı, göç, canlı veri) için denenecek. Kademe 2 ajan denetimi kapsam dışı. Standart pilot sayılarından sonra yazılır.
 - 2026-12-06 · #221 madde 1: kaçak hata ölçümü (`docs/kacak-hata-olcumu.md`). İkinci ölçüm 3/86; birinci ölçüm 36/541, 27 PR'ı doğrulanmadı. Bağımsız gözün yakalama oranı ölçülmedi. Standart yazılmadı.
 
 - 2026-11-29 · Node 20 uyarısı giderildi (#215): akışlar ve `ornek/` şablonları checkout/setup-node/setup-python@v7 (node24), `node-version: 24`. PR'ın CI'ında uyarı yok. Projelere daha önce kopyalanmış şablonlar eski sürümde kalır.
