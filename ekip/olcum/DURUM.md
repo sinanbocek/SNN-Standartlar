@@ -1,8 +1,10 @@
 # Ölçüm — durum
 
-Son güncelleme: 2026-11-10
+Son güncelleme: 2026-12-06
 
 ## Açık
+
+- Kaçak hata ölçümü (talep #221, madde 1) yazıldı: `docs/kacak-hata-olcumu.md` (henüz commit edilmedi). İkinci ölçüm 4 depoda 3/86 (%3,5); birinci ölçüm (talep oturumu, 20 depo) 36/541 (%6,7), devralındı. Ortak 4 depoda fark pencere, kod tanımı ve başlık süzgecinden geliyor; tek sınıf ayrışması Pulmaca #202/#180. Birinci ölçümün 9 kusurlu PR'ı doğrulandı (Abacus #41, Gunum-Var #181, Standartlar #70/#78/#83/#115, Pulmaca #169/#188, GHS #240); kalan 27 doğrulanmadı. Kaynak: `gh api graphql`, `gh pr view`, `gh pr diff`.
 
 - TB-009 ölçüldü (2026-11-10), sonuç "bu veriyle ayırt edilemiyor"; rapor `docs/tb-009-kural-etkisi-olcumu.md` (henüz commit edilmedi). Kütük ve issue #162 güncellemesi Belge Müdürü / Genel Müdür'de bekliyor. `pending-measurements.json` içinde TB-009 kaydı yok, dokunulmadı.
 - TB-010 ruleset sayımı (2026-11-10): 18 depodan 17'sinde 0; GHS-Panel okunamadı (HTTP 403, özel depo ve ücretsiz plan ruleset API'sini vermiyor). Komut: `gh api repos/<repo>/rulesets --jq length`.
