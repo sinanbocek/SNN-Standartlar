@@ -181,9 +181,10 @@ console.log('— kullanıcı talimatı (~/.claude/CLAUDE.md)');
   });
   // Toplam sınır 800 idi (2026-10-09, iki kaynak; ölçüme dayanmıyordu). Dört kaynak ~790 kelimeyle
   // sınırı doldurdu; beşinci kaynak (#160, 228 kelime) toplamı 1020'ye çıkardı. Sahip 2026-10-15'te
-  // sınırı 1200'e çıkardı. Bölüm başına 400 sınırı aynen kalır.
+  // sınırı 1200'e çıkardı. 2026-12-06'da #221 (bağımsız kod denetimi) 29 kelimelik satırla toplamı
+  // 1228'e çıkardı; sahip kararıyla ev kâğıdına girdi, sınır 1250 oldu. Bölüm başına 400 sınırı aynen kalır.
   const real = m.instructionsFrom(realTexts);
-  expect('toplam talimat 1200 kelimeden kısa', real.split(/\s+/).length < 1200, true);
+  expect('toplam talimat 1250 kelimeden kısa', real.split(/\s+/).length < 1250, true);
 }
 
 console.log('— kayıt listesi tutarlı');

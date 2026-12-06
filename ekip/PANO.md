@@ -2,14 +2,14 @@
 
 Son güncelleme: 2026-12-06
 
-**Kısa cevap:** Talep #221 kabul edildi (sahip kararı): kademe 3 değişiklikleri (para, yetki kuralı, göç, canlı veri, geri alınamaz iş) kodu yazandan bağımsız Kalite Müdürü denetler. Kural `standartlar/bagimsiz-kod-denetimi-standardi.md`. Pilot atlandı; yakalama oranı ölçülmeden kural oldu. Kural projelere kendiliğinden ulaşmıyor; yolu sahip kararı bekliyor.
+**Kısa cevap:** Talep #221 kabul edildi (sahip kararı): kademe 3 değişiklikleri (para, yetki kuralı, göç, canlı veri, geri alınamaz iş) kodu yazandan bağımsız Kalite Müdürü denetler. Kural `standartlar/bagimsiz-kod-denetimi-standardi.md`; ev kâğıdına tek satırla girdi. Pilot atlandı; yakalama oranı ölçülmeden kural oldu. Her proje yol listesini ve Kalite Müdürü kartını kendi oturumunda yazar.
 
 ## Departmanlar
 
 | Departman | Durum | En önemli açık iş | Sahip kararı bekleyen |
 |---|---|---|---|
 | Yazılım | Açık işi yok | Yok | 0 |
-| Belge | Açık talep yok | #221 kuralının projelere ulaşma yolu | 1 |
+| Belge | Açık talep yok | Yok | 0 |
 | Ölçüm | 2 ölçüm sırada | Alt ajan bekçisi sayımı (vadesi geçti) | 0 |
 
 ## Birleşmeyi bekleyen PR'lar
@@ -20,15 +20,16 @@ Yok.
 
 ### Karar
 
-- #221 kuralı projelere nasıl ulaşsın: her proje kendi `ekip/genel-mudur.md` dosyasına atıf yazar, ya da ev kâğıdı sınırı yükseltilip tek satır eklenir.
+Yok.
 
 ### Elle
 
-- Ev kâğıdını ve kancaları tazele: `node setup/setup-machine.js --uygula` (#204 kuralı ve borç bekçisi düzeltmesi).
+- Ev kâğıdını ve kancaları tazele: `node setup/setup-machine.js --uygula` (#221 satırı, #204 kuralı ve borç bekçisi düzeltmesi).
 
 ## Son bitenler
 
 - 2026-12-06 · #221 kabul (sahip kararı): bağımsız kod denetimi standardı yazıldı, kapsam yalnız kademe 3. Önce kaçak hata ölçüldü (`docs/kacak-hata-olcumu.md`: 3/86 ve 36/541; 36'nın 27'si doğrulanmadı). Sahip önce pilot dedi, aynı gün pilottan vazgeçti; pilot tarifi kaldırıldı. Kalite Müdürü kartı hiçbir projede yok.
+- 2026-12-06 · #221 dağıtımı (sahip kararı): ev kâğıdına tek satır, "Alt ajan açarken" madde 12. Toplam 1199 → 1228 kelime; sınır 1250 oldu (sayıyı Genel Müdür seçti).
 
 - 2026-11-29 · Node 20 uyarısı giderildi (#215): akışlar ve `ornek/` şablonları checkout/setup-node/setup-python@v7 (node24), `node-version: 24`. PR'ın CI'ında uyarı yok. Projelere daha önce kopyalanmış şablonlar eski sürümde kalır.
 

@@ -118,7 +118,9 @@ Standart yeniden okunur: **ilk tatbikatın sonucu ve ilk denetim raporlarındaki
 
 ## Dağıtım: kural projelere nasıl ulaşır
 
-- **Ev kâğıdına (`~/.claude/CLAUDE.md`) girmedi.** İşaretli bölüm yoktur; kelime bütçesi dolu (1199/1200, `setup/test/setup-machine.test.js`) ve bu iş için artırılmadı. Makinede `setup-machine.js --uygula` gerekmez.
-- Dosya canlı kopyaya (`~/.claude/standartlar-canli`) iner. Ama **hiçbir şey bir ajana bu dosyayı kendiliğinden okutmaz:** Genel Müdür açılışta yalnız kendi görev dosyasını ve panoyu okur.
-- **Sonuç: kural projelere kendiliğinden ulaşmıyor.** Ulaşması için iki yoldan biri gerekir: (1) her Genel Müdür düzenli projenin kendi oturumu `ekip/genel-mudur.md` dosyasına bu standarda atıf satırını ve kademe 3 yol listesini yazar (o projenin işi; bu depo başka projeye yazmaz); ya da (2) sahip ev kâğıdı sınırını yükseltip tek satır eklenmesine karar verir. Hangisi olacağı sahibin kararıdır; yapılmadı.
+- **Ev kâğıdına (`~/.claude/CLAUDE.md`) tek satır girdi** (sahip kararı, 2026-12-06, sohbet, birebir: "Ev kâğıdına tek satır"). Satır `alt-ajan-standardi.md` işaretli bölümünün 12. maddesidir ("Alt ajan açarken"); Genel Müdür düzenli projede kademe 3 değişikliğini kodu yazanın denetlemediğini, taze açılan Kalite Müdürü'nün denetlediğini ve bu standardın adını taşır. Yer seçimi: kural, koordinatörün alt ajan açma kararıdır (Kalite Müdürü taze açılır, Sonnet · orta) ve aynı bölümün 8. maddesiyle (güvenlik incelemesi alt ajana verilmez) yan yana durur.
+- **Bedeli:** ev kâğıdı kelime toplamı 1199'dan 1228'e çıktı; eski test sınırı (1200) aşıldı. Yazılım Müdürü sınırı 1250'ye yükseltti (22 kelime pay). Yeni sınırı Genel Müdür seçti ve sahibe bildirdi; sahip ayrıca sayı söylemedi.
+- **Makinede `node setup/setup-machine.js --uygula` gerekir.** Çalıştırılana kadar kural o makinedeki oturumlara ulaşmaz; çalıştırıldıktan sonra açılan her oturum satırı görür.
+- **Satır yalnız kuralı duyurur; projenin kendi işleri kalır.** Her Genel Müdür düzenli proje kademe 3 yol listesini ve Kalite Müdürü kartını kendi oturumunda yazar (bu depo başka projeye yazmaz). Satır bunu kendiliğinden yaptırmaz.
+- Dosyanın kendisi ayrıca canlı kopyaya (`~/.claude/standartlar-canli`) iner.
 - Bu standart kapı, betik ya da beceri getirmez.

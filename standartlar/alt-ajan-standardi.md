@@ -64,7 +64,7 @@ Cevap anahtarı önceden yazıldı; iddialar elle doğrulandı. **Sınır:** aya
 
 Aşağıdaki işaretli bölüm, `setup/setup-machine.js` tarafından her makinede `~/.claude/CLAUDE.md` dosyasına kopyalanır. Claude Code bu dosyayı her projede, her oturumda okur. Bölüm iki başlık taşır: "Alt ajan açarken" (model ve seviye) ve "Ücretli üretim aracı" (aşağıda). Bölümü değiştirirsen makinede `node setup/setup-machine.js --uygula` çalıştır.
 
-İşaretli bölümde kelime bütçesi dolu (toplam 1199, sınır 1200; `setup/test/setup-machine.test.js`). 2026-11-16'da "Ücretli üretim aracı" eklenirken bu bölümde dört cümle çıkarıldı (aynı gün sahip düzeltmesinde birkaç kelime daha: "açıkça" iki yerde, "bu kuralla", "çalışma" ve "birbirine"; anlam değişmedi); gerekçeleri bu dosyanın gövdesinde duruyor: Kural 3'ün açılış maliyeti ("Kaynaklar" altında ve ilk ölçümde), Kural 8'in güvenlik filtresi gerekçesi (Haiku ve Sonnet bulgusu), Kural 9'un fiyat ve bağlam gerekçesi (fiyat tablosu ve ilk ölçümün son maddesi), Kural 11'in bekçi cümlesi (aşağıdaki vaka). Sonraki ekleme için sınır sahibin kararıdır.
+İşaretli bölümlerde kelime bütçesi: toplam 1228, sınır 1250, yani 22 kelime pay (`setup/test/setup-machine.test.js`). 2026-12-06'a kadar toplam 1199, sınır 1200 idi. 2026-11-16'da "Ücretli üretim aracı" eklenirken bu bölümde dört cümle çıkarıldı (aynı gün sahip düzeltmesinde birkaç kelime daha: "açıkça" iki yerde, "bu kuralla", "çalışma" ve "birbirine"; anlam değişmedi); gerekçeleri bu dosyanın gövdesinde duruyor: Kural 3'ün açılış maliyeti ("Kaynaklar" altında ve ilk ölçümde), Kural 8'in güvenlik filtresi gerekçesi (Haiku ve Sonnet bulgusu), Kural 9'un fiyat ve bağlam gerekçesi (fiyat tablosu ve ilk ölçümün son maddesi), Kural 11'in bekçi cümlesi (aşağıdaki vaka). Sonraki ekleme için sınır sahibin kararıdır. **2026-12-06'da sahip "Ev kâğıdına tek satır" dedi (#221):** Kural 12 eklendi, toplam 1199'dan 1228 kelimeye çıktı, bölüm 284'ten 313'e. Hiçbir mevcut satır kısaltılmadı. Yazılım Müdürü test sınırını 1200'den 1250'ye yükseltti; yeni sınırı Genel Müdür seçti ve sahibe bildirdi, sahip ayrıca sayı söylemedi.
 
 <!-- kullanici-talimati:basla -->
 # Alt ajan açarken
@@ -91,6 +91,7 @@ Bu kurallar SNN aile standardıdır (`SNN-Standartlar/standartlar/alt-ajan-stand
 9. Toplam bağlamı 100 bin parçayı geçecek iş Haiku'ya verilmez.
 10. Aynı anda en fazla 6–8 ajan çalışır (varsayım).
 11. Kod ajanının talimatına şu satır yazılır: "Tanımlayıcılar İngilizce; yorum ve kullanıcı metni Türkçe (kod-dili-standardi.md)."
+12. Genel Müdür düzenli projede en riskli değişiklikleri (kademe 3: para, yetki kuralı, veritabanı göçü, canlı veri, geri alınamaz iş) kodu yazan denetlemez; taze açılan Kalite Müdürü denetler (bagimsiz-kod-denetimi-standardi.md).
 
 # Ücretli üretim aracı
 
@@ -99,6 +100,8 @@ Kredi ya da para harcayan üretim aracında (Higgsfield, Gemini API) yetki koord
 2. Bütçe aşılacaksa alt ajan durur; koordinatör sahipten yeni izin alır.
 3. Gözetimsiz çalışmada (gece görevi, zamanlanmış görev) harcama yapılmaz.
 <!-- kullanici-talimati:bitir -->
+
+**Kural 12'nin vakası (2026-12-06, #221):** kodu yazan müdür kendi işini de denetliyordu. Para girdisi (SNN-Abacus-Core #41→#45) ve ödeme ekranı (Gunum-Var #181→#183) kusurları birleşmeden sonra düzeltildi. Ölçüm, sınırlar ve sahibin istisnası (pilot yapılmadı, yakalama, yanlış alarm ve token ölçülmeden kural oldu): `bagimsiz-kod-denetimi-standardi.md`. Kural 8 geçerli kalır: güvenlik incelemesi Genel Müdür'ündür, Kalite Müdürü onun yerine geçmez.
 
 **Kural 11'in vakası (2026-10-14, #146):** SNN-ihale-ozeti'de kod dili kuralı 2026-10-12'de yazıldı. Sonraki iki günde eklenen satırlarda 162 Türkçe tanımlayıcı vardı. Kodun çoğunu alt ajanlar yazdı (32 çalışma kopyası). Yazma anı bekçisi her seferinde uyardı; hiçbir ajanı durdurmadı.
 
