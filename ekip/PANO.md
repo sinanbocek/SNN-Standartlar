@@ -1,15 +1,15 @@
 # Pano
 
-Son güncelleme: 2026-11-29
+Son güncelleme: 2026-12-06
 
-**Kısa cevap:** Kütük senkronu artık geçici GitHub hatalarında (502/503/504, zaman aşımı) üç kez yeniden deniyor (#213). Çift kayıt üretecek çağrılar yeniden denenmiyor. Aile projelerine bir sonraki çalışmada kendiliğinden gider.
+**Kısa cevap:** Talep #221 (bağımsız kod denetimi) için kaçak hata ölçüldü: iki ölçümde %3,5 ve %6,7. İki ağır vaka para ve ödeme yolunda. Pilot ve standart sahip kararını bekliyor.
 
 ## Departmanlar
 
 | Departman | Durum | En önemli açık iş | Sahip kararı bekleyen |
 |---|---|---|---|
 | Yazılım | Açık işi yok | Yok | 0 |
-| Belge | Açık talep yok | Yok | 0 |
+| Belge | 1 açık talep | #221 karar girişi geçici | 1 |
 | Ölçüm | 2 ölçüm sırada | Alt ajan bekçisi sayımı (vadesi geçti) | 0 |
 
 ## Birleşmeyi bekleyen PR'lar
@@ -20,13 +20,15 @@ Yok.
 
 ### Karar
 
-Yok.
+- #221: ölçümden sonra ne yapılsın (tam pilot, yalnız kademe 3, ya da önce makine kapısı) ve dört yan soru. Sorular `GERI-BILDIRIM-KAYDI.md` en üst girişte.
 
 ### Elle
 
 - Ev kâğıdını ve kancaları tazele: `node setup/setup-machine.js --uygula` (#204 kuralı ve borç bekçisi düzeltmesi).
 
 ## Son bitenler
+
+- 2026-12-06 · #221 madde 1: kaçak hata ölçümü (`docs/kacak-hata-olcumu.md`). İkinci ölçüm 3/86; birinci ölçüm 36/541, 27 PR'ı doğrulanmadı. Bağımsız gözün yakalama oranı ölçülmedi. Standart yazılmadı.
 
 - 2026-11-29 · Node 20 uyarısı giderildi (#215): akışlar ve `ornek/` şablonları checkout/setup-node/setup-python@v7 (node24), `node-version: 24`. PR'ın CI'ında uyarı yok. Projelere daha önce kopyalanmış şablonlar eski sürümde kalır.
 

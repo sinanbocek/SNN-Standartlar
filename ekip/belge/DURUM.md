@@ -1,6 +1,6 @@
 # Belge — durum
 
-Son güncelleme: 2026-11-30
+Son güncelleme: 2026-12-06
 
 ## Açık
 
@@ -11,6 +11,7 @@ Talepler `node quality/open-requests.js` çıktısından alındı (2026-11-08).
 - Talep #198 (Müşteri İlişkileri): karar taslağı yazıldı (2026-11-13), commit, PR, issue yorumu ve kapatma Genel Müdür'de. Aile listesine SNN-Destek-Gundemi eklenmesi Ölçüm Müdürü'nde (listede yok, 2026-11-13). İsteğe bağlı ortak beceri (yönerge kalıbı ve sayım) ikinci proje birim kurarsa ayrı iş.
 - Talep #204 (ücretli üretim aracı onayı): kural yazıldı ve karar kaydı işlendi (2026-11-16). Commit, PR, issue yorumu ve kapatma Genel Müdür'de. Makine için canlı kopya tazelenip `node setup/setup-machine.js --uygula`. İşaretli bölümler toplamı 1199 kelime (sınır 1200); bir sonraki ekleme sınır yükseltmeden yazılamaz. Sahip düzeltmesi (2026-11-16): alt ajan aracı bütçeyle çağırabilir; kural buna göre yeniden yazıldı (kayıtta "Sahip düzeltmesi" maddesi).
 - Talep #217 ve SNN-UI "ilham modeli" kuralı (2026-11-30, sahip kararı): metinler ve karar kaydı yazıldı. Commit, PR, #217'ye yorum ve kapatma Genel Müdür'de. Ev kâğıdı işaretli bloğu değişti (arayuz-standardi madde 4, tek kelime); makine için canlı kopya tazelenip `node setup/setup-machine.js --uygula`. Bütçe 1199/1200, hâlâ dolu.
+- Talep #221 (bağımsız kod denetimi, 2026-12-06): dört şart değerlendirildi, geçici karar girişi yazıldı: `GERI-BILDIRIM-KAYDI.md` en üst giriş. Madde 1 (ölçüm) yapıldı, belge `docs/kacak-hata-olcumu.md` (Ölçüm Müdürü'nün, henüz commit edilmedi). Madde 2–8 sahip kararı bekliyor; standart metni yazılmadı (`ekip-duzeni-standardi.md` Kalite Müdürü "öneri" kaldı, kontrol listesi değişmedi). Commit, PR ve #221'e karar-bekliyor yorumu Genel Müdür'de; issue kapatılmaz. Sahip karar verince aynı giriş güncellenir, standart metni o zaman yazılır. Makine için bir şey yok.
 - Arayüz planı aşama 4: `proje-kur` becerisine "yeni projede SNN-UI kur" adımı. Kaynak: `docs/arayuz-standardi-plani.md` §9. 2026-11-08'de beceride ve kurulum betiğinde SNN-UI geçmiyor.
 - Arayüz planı aşama 5: "AI kokusu" kapısı, gerçek vaka birikince. Kaynak: aynı plan. Şimdilik iş yok.
 
@@ -18,6 +19,7 @@ Talepler `node quality/open-requests.js` çıktısından alındı (2026-11-08).
 
 - Talep #198: "panele gitmek zorunlu değil" daraltması (talep her kullanıcıya dönük içerik panele gitsin diyordu; ≈840 bin parça/içerik). Seçenekler Genel Müdür raporunda. Kaynak: `GERI-BILDIRIM-KAYDI.md` en üst giriş.
 - Ortak müdür adları tablosunda bir görev çakışması (ayrım kararlaştırılmadı): Pazarlama ile Yayın (Gunum-Var'da ikisinde de mağaza metni ve landing sitesi). Kaynak: `standartlar/ekip-duzeni-standardi.md`, "Karışabilecek çiftler".
+- Talep #221: beş soru (eşik ve üç seçenek; kademe 3'te ikinci model; kademe betiğinin yeri; itirazda son söz; pilot projesi). Seçenekler ve sonuçları: `GERI-BILDIRIM-KAYDI.md` en üst giriş, "Sahip kararı bekleyen".
 
 ## Biten (son 10)
 
