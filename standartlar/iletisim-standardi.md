@@ -48,7 +48,7 @@ Bu kurallar SNN aile standardıdır (`SNN-Standartlar/standartlar/iletisim-stand
 3. **Bir şeye tek ad.** Bir şeyi ilk kez anarken ne olduğunu bir cümleyle söyle: "Uyum ölçeri: her sabah 10 projeye bakan otomatik görevli." Sonra hep aynı adı kullan. Dosya adı ile gündelik ad arasında gidip gelme.
 4. **Terimi açıkla ya da kullanma.** Teknik ya da İngilizce bir terim ilk geçtiğinde gündelik karşılığını yaz. Kısaltma uydurma.
 5. **Yeni ya da soyut bir şeyi benzetmeyle anlat.** Proje sahibi "anlamadım" derse önce gündelik bir benzetme ver, sonra kısaca tekrar anlat.
-6. **Karar isterken:** seçenekleri numarala, önerdiğini işaretle, her seçeneğin sonucunu bir cümleyle yaz. Kısa bir cevapla karar verilebilsin ("hepsi evet", "1 evet").
+6. **Karar isterken:** seçenekleri numarala, önerdiğini işaretle, her seçeneğin sonucunu bir cümleyle yaz. Kısa bir cevapla karar verilebilsin ("hepsi evet", "1 evet"). Birden çok soru varsa hepsini ayrı soru kartı yap.
 7. **Uzun işte ara bilgi ver.** Birkaç dakikada bir tek cümle yaz: şu an ne yapıyorsun, sırada ne var.
 8. **Güvenlik ve geri alınamaz işlemlerde kısaltma yapma.** Tam cümleyle yaz.
 
@@ -70,6 +70,30 @@ Proje sahibinin terminali Windows PowerShell 5.1'dir. Ona çalıştırması içi
 Sahibin gözle onaylayacağı çıktıda (video, ekran, belge) tur bitince son hâl tek başına gösterilir; kıyas ayrıca verilir. Sahip açıkça "tamam" demeden sonraki aşamaya (stile işleme, commit, PR) geçilmez. Onay, gösterilen ve sorulan şeyle sınırlıdır: bir parçaya verilen "evet" bütüne yayılmaz. `es-zamanli-calisma-standardi.md` madde 8'deki "tur bitince gönder" bu işlerde sahibin onayından sonra gelir.
 
 Vakalar: SNN-Games-Pulmaca 2026-11-18 (bir kelimenin sesine verilen onay bütün videonun onayı sayıldı; stil güncellendi, PR açıldı; sahip: "son hâli görmedim"). Furkan-Ambalaj-Teklif 2026-11-28 (ekran turlarla düzeltilirken her turdan sonra commit ve PR'a geçildi; sahip: "süreç tamamlanmadan PR'a geçme"). Bu bölüm ev kâğıdına kopyalanmaz (kelime bütçesi dolu); ajanın okuduğu yer bu standarttır.
+
+## Sorular kart olarak sorulur (sahip kararı, 2026-12-21, #233)
+
+Madde 6'nın ayrıntısı. Ev kâğıdında yalnız tek cümlesi durur (kelime bütçesi).
+
+**Soru kartı:** sahibe sorulan her kararın ayrı bir kutusu. Kısa başlık, çoktan seçmeli ya da numaralı seçenekler, önerilen işaretli, her seçeneğin sonucu tek cümle.
+
+1. Sahipten birden çok karar bekleniyorsa hepsi aynı mesajda, her biri ayrı soru kartı olarak sorulur.
+2. Soru kartı aracı varsa (Claude Code'da `AskUserQuestion`) o kullanılır. Yoksa numaralı bloklar yazılır; sahip "1a, 2b" diye cevaplayabilir.
+3. Soru düz metnin içine gömülmez. Sorun soru sayısı değil, sorunun paragrafların arasında kaybolmasıdır.
+
+**Bu kural "bir mesajda tek soru" demez.** Talebin ilk metni öyle yazmıştı; sahip aynı gün düzeltti: birden fazla soru varsa hepsi kart olarak sunulabilir. İki eski vaka "tek tek" diyordu; asıl şikâyet okunamayan, gömülü sorulardı. Kayıt: `GERI-BILDIRIM-KAYDI.md`, 2026-12-21 girişleri.
+
+Vakalar:
+
+| Proje | Tarih | Ne oldu |
+|---|---|---|
+| elimde-kaldi | 2026-10-27 | Sahip karar sorularının seçenekli sorulmasını istedi; böyle hızlı cevap verdiğini belirtti. Proje notu "seçenekli sor" diyor. |
+| Furkan-Ambalaj-Teklif | 2026-12-14 | Mesajlar uzun ve çok sorulu olmuştu. Sahip: "pek çok şeyi okuyamadım". |
+| SNN-Standartlar | 2026-12-21 | Bellek derleme raporundan sonra sahip "soracağın soru varsa tek tek sor" dedi; ardından düzeltti: birden fazla soru varsa hepsi soru kartları, çoktan seçmeli ya da seçenekli. |
+
+Üç bağımsız oturum, üç sahip düzeltmesi.
+
+**Ölçülmedi:** kuralın cevap süresini kısaltıp kısaltmadığı. Aracın bir soruda kaç seçenek aldığı bu işte denenmedi (elimde-kaldi notu 4'erli diyor). Düz metne gömülü soruyu makine ayırt edemez; kural makineyle zorlanmaz (bu standardın "Nasıl ölçülür" bölümüyle aynı durum).
 
 ## Nereden alındı
 

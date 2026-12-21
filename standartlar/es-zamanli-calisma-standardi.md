@@ -27,6 +27,18 @@ SNN-Standartlar'da iki oturum aynı çalışma klasöründe, birbirinden habersi
 6. **Kütük numarasını `main`'den alır.** Yeni `TB-xxx` numarası, ana daldaki en büyük numaranın bir fazlasıdır (arşiv dahil). İki oturum aynı numarayı açarsa senkron görevlisi iki kaydı aynı issue'ya bağlar.
 7. **Tanımadığı, commit'lenmemiş dosyaya dokunmaz.** Çalışma alanında beklemediğin bir dosya varsa: büyük ihtimalle başka bir oturumun işidir. Commit'leme, silme, taşıma — proje sahibine sor.
 8. **İşini bitirince gönderir.** Yerelde bırakılan commit, diğer oturum için görünmezdir; dal gönderilir (push) ve PR açılır. "Bitince" tur bitince demektir, her ara düzeltmede değil: açık PR dalına her gönderim CI'ı yeniden koşturur ve dakika yakar. Gönderimden önce yerel kapı çıkış kodu 0 olmalı (`quality/local-check.js`). Kota dolduğunda "hiç gönderme" rejimi kalıcı kural değildir; kota kapısı (`actions-kotasi`) eşikte uyarır, karar o gün sahibindir (#130, 2026-10-10).
+9. **İşe başlamadan önce bekleyene bakar (sahip kararı, 2026-12-21, #228).** Oturum açılışında ve bağımlılık ya da çekirdek yükseltmesine başlamadan önce `git fetch`, `gh pr list --state open` ve `git branch -r --no-merged origin/main` çalıştırılır.
+   - Aynı iş açık bir PR'da bekliyorsa yeni PR açılmaz; o PR sınanır ve birleştirilir.
+   - Ana dala girmemiş dal varsa güncel kod ve pano o dalda olabilir; iş listesi ona göre çıkarılır.
+
+   | Proje | Tarih | Ne oldu |
+   |---|---|---|
+   | SNN-Proje-ve-Nakit-Akis-Yonetimi | 2026-10-15 | Çekirdek yükseltmesi için yeni PR (#86) açıldı ve birleşti; aynı değişiklik üç haftadır #75'te bekliyordu. İş iki kez yapıldı, #75 elle kapatıldı. |
+   | Furkan-Ambalaj-Teklif | 2026-12-04 | Oturum ana daldan açıldı; önceki günün 77 commit'lik dalı birleşmemişti. Eski panoya göre iş listesi çıktı, yapılmış iş yeniden dağıtıldı. Sahip: "kafanıza göre iş yapmayın". |
+
+   **Yalnız metin; bekçi yok (sahip seçimi, 2026-12-21).** Oturum açılış bekçisinin "bu projede N başka oturum açık" satırına birleşmemiş dal sayısı eklenebilirdi (Yazılım Müdürü işi); sahip bunu seçmedi. Bugün `hooks/` ve `quality/` altında `no-merged` araması boş (2026-12-21, bu işte yeniden arandı), yani açılışta dalı gösteren bir şey yok: kural ajanın kendi komutuna dayanır, makineyle zorlanmaz. Bu, bu deponun "zorlanamayan madde öneridir" ilkesine (§3) açık bir istisnadır; bekçi isteği yeni bir olguyla yeniden açılabilir.
+
+   **Ölçülmedi:** kuralın kaç projede işe yarayacağı; iki vaka iki projeden.
 
 ## 2. Aynı depoda ikinci iş: ayrı çalışma alanı (worktree)
 
