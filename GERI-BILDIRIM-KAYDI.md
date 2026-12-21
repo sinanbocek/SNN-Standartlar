@@ -34,6 +34,54 @@ Bunlar `standartlar/olcum-standardi.md`'nin talep tarafındaki karşılığıdı
 ## Kararlar
 
 
+### 2026-12-21 · Ekran sade olur: ilk gereken görünür, bilgi bir kez yazılır, işlev kısılmaz (#231) — **KABUL (sahip, 2026-12-21; önerilen seçenek)**
+
+- **Kimden:** haftalık bellek derleme görevi (2026-12-14 raporu). Tür: yeni-kural. Sahip dört talebi 2026-12-21'de sohbette "hepsi önerilen" diyerek kabul etti.
+- **Dört şart:**
+  1. Gerçek olay: **TUTTU.** Dört tarihli not, üç proje: SNN-Ihale-Maliyet-Teklif-Yonetimi 2026-09-15, SNN-Games-Pulmaca 2026-10-03, Furkan-Ambalaj-Teklif 2026-12-08 ve 12-09. Notların kendisi bu işte açılmadı; talep gövdesindeki özetten alındı.
+  2. Ölçülmüş çıktı: **KISMEN.** Standartta karşılığı olmadığı arama ile görüldü: `arayuz-standardi.md` içinde "sade" ya da "kalabalık" geçen kural yoktu (bu işte yeniden arandı, 2026-12-21). Tercihin etkisi ölçülmedi.
+  3. Denenmiş alternatif: proje belleği yetmedi, çünkü yalnız o projede geçerli ve sahip aynı tercihi üç projede yeniden söyledi.
+  4. Kaç projeyi etkiliyor: üç proje gösterildi; aile genelinde ölçülmedi.
+- **Karar:** kabul. Yer: `standartlar/arayuz-standardi.md` yeni "3. Ekran sade olur" bölümü (dört madde: ilk gereken görünür, bilgi bir kez, işlev kısılmaz, sayfa metni okunarak bitti ölçütü; vaka tablosu; "projenin kendi kuralı önce gelir"). Ev kâğıdında "Arayüz tercihleri" madde 6 olarak tek satır (12 kelime).
+- **Ölçülmedi:** kuralın sahibin ekran düzeltmelerini azaltıp azaltmadığı; "karmaşık" ve "kalabalık" için makine ölçüsü yok (ajanın okumasına dayanır).
+
+### 2026-12-21 · Görsel değişiklik sahibe verilmeden önce hedef ölçüde görülür ve ölçülür (#229) — **KABUL (sahip, 2026-12-21; önerilen seçenek)**
+
+- **Kimden:** haftalık bellek derleme görevi (2026-12-07). Tür: yeni-kural.
+- **Dört şart:**
+  1. Gerçek olay: **TUTTU.** Furkan-Ambalaj-Teklif 2026-12-02 (ölçmeden "ortalı" denen pencere başlığı); SNN-Games-Pulmaca 2026-12-05 (yalnız küçük Android ölçüsünde denetlendi; iPhone'da üç kusur, iki mağaza derlemesi boşa). Akraba üçüncü vaka (Pulmaca, 5 Ara. eki) sosyal medya ölçü standardının kapsamında; yalnız kanıt olarak anıldı.
+  2. Ölçülmüş çıktı: **KISMEN.** Mevcut metnin kapsamı okundu: `arayuz-standardi.md` §2.2 yalnız SNN-UI bileşeni içindi, projenin kendi ekranını kapsamıyordu. Bu işte yeniden okunarak doğrulandı. Kuralın etkisi ölçülmedi.
+  3. Denenmiş alternatif: `olcum-standardi.md` genel kuralı ("ölçmediğini iddia etme") var ama görsel işe uygulanışı yazılı değildi.
+  4. Kaç projeyi etkiliyor: iki proje; aile genelinde ölçülmedi.
+- **Karar:** kabul. Yer: `standartlar/arayuz-standardi.md` §2.2 sonuna "Proje ekranında da geçerlidir" üç madde ve vaka tablosu. Ev kâğıdı satırı istenmedi (sahip seçimi).
+- **Üçüncü madde ve `en-kucuk-tam-degisiklik-standardi.md` Kural 1:** talep örtüşmeyi değerlendirmemişti. Metinde atıfla bırakıldı: ilke aynı, fark taramanın sahibin görsel notundan başlamasıdır. Ayrı bir kural olarak çıkarılmadı.
+- **Ölçülmedi:** görsel kusur sayısının azalıp azalmadığı; Kural 1 ile örtüşmenin ne kadar olduğu (yalnız metin karşılaştırıldı).
+
+### 2026-12-21 · İşe başlamadan önce açık PR'lara ve birleşmemiş dallara bak (#228) — **KABUL (sahip, 2026-12-21; önerilen seçenek: yalnız standart metni, bekçi yok)**
+
+- **Kimden:** haftalık bellek derleme görevi (2026-12-07). Tür: yeni-kural.
+- **Dört şart:**
+  1. Gerçek olay: **TUTTU.** SNN-Proje-ve-Nakit-Akis-Yonetimi 2026-10-15 (aynı çekirdek yükseltmesi iki kez yapıldı: #86, üç haftadır bekleyen #75); Furkan-Ambalaj-Teklif 2026-12-04 (77 commit'lik birleşmemiş dal, eski panoya göre iş dağıtıldı).
+  2. Ölçülmüş çıktı: **TUTTU, bu işte yeniden okundu.** `hooks/`, `quality/` ve `standartlar/` altında `no-merged` araması boş döndü (2026-12-21); standartlarda "birleşmemiş", "uzak dal" ya da `gh pr list` geçen kural yok (yalnız dal silme koruması).
+  3. Denenmiş alternatif: talep iki yol sundu, metin ya da açılış bekçisinin satırına dal sayısı. **Sahip metni seçti;** bekçi (Yazılım Müdürü işi) yapılmadı ve denenmedi.
+  4. Kaç projeyi etkiliyor: iki proje; kuralın kaç projede işe yarayacağı ölçülmedi.
+- **Karar:** kabul. Yer: `standartlar/es-zamanli-calisma-standardi.md` §1 madde 9. Ev kâğıdı satırı istenmedi (kelime bütçesi, sahip seçimi); kural ajanın okuduğu standartta durur.
+- **Bilinen sınır:** kural makineyle zorlanmaz, yani bu deponun "zorlanamayan madde öneridir" ilkesine açık bir istisna. Bekçi yeni bir olguyla (üçüncü vaka ya da kuralın atlandığı bir olay) yeniden istenebilir.
+- **Ölçülmedi:** kaç projede işe yarayacağı; açılış bekçisinin bugünkü çıktısı yalnız kod aramasıyla bakıldı, çalıştırılmadı.
+
+### 2026-12-21 · Sorular seçenekli soru kartlarıyla sorulur (#233) — **KABUL (sahip, 2026-12-21; önerilen seçenek: standarda ve ev kâğıdına)**
+
+- **Kimden:** haftalık bellek derleme görevi (2026-12-21); üçüncü vaka sahibin kendi sözü. Tür: yeni-kural.
+- **Talebin metni sahip tarafından düzeltildi.** İlk gövde "bir mesajda tek soru" diyordu. Sahip aynı gün düzeltti: kural tek soru değil; birden fazla soru varsa hepsi soru kartları şeklinde, çoktan seçmeli ya da seçenekli sunulabilir. Yazılan kural düzeltilmiş metindir; "tek soru" kuralı yazılmadı ve geçerli değildir.
+- **Dört şart:**
+  1. Gerçek olay: **TUTTU.** elimde-kaldi 2026-10-27, Furkan-Ambalaj-Teklif 2026-12-14, SNN-Standartlar 2026-12-21. İlk iki vaka "tek tek" diyordu; sahibin 2026-12-21 düzeltmesi asıl sorunun soruların düz metne gömülmesi olduğunu söyledi. Vakalar bu okumayla yazıldı.
+  2. Ölçülmüş çıktı: **KISMEN.** `iletisim-standardi.md` madde 6 seçenekleri numaralıyor ama soru sayısı ve kart biçimi hakkında bir şey demiyordu; `standartlar/` ve `skills/` aramasında "soru kartı" ya da `AskUserQuestion` geçmedi (2026-12-21). Etki ölçülmedi.
+  3. Denenmiş alternatif: proje notları (elimde-kaldi, Furkan) yalnız kendi projelerinde geçerliydi.
+  4. Kaç projeyi etkiliyor: üç proje (biri bu depo); aile genelinde ölçülmedi.
+- **Karar:** kabul. Yer: `standartlar/iletisim-standardi.md` madde 6'ya bir cümle (ev kâğıdı işaretli blok) ve işaretli bloğun altında "Sorular kart olarak sorulur" bölümü (tanım, üç madde, vaka tablosu, "tek soru demez" notu).
+- **Dağıtım:** ev kâğıdı toplamı 1228 → 1249 kelime (sınır 1250, `setup/test/setup-machine.test.js`; sınır yükseltilmedi). #231'in satırıyla birlikte pay sıfıra yakındır: bir sonraki ev kâğıdı eklemesi önce kelime kısmayı ya da sınırı gerektirir. Makine için canlı kopya tazelendikten sonra sahibin `node setup/setup-machine.js --uygula` komutu gerekir.
+- **Ölçülmedi:** kuralın cevap süresini kısaltıp kısaltmadığı; aracın bir soruda kaç seçenek aldığı (elimde-kaldi notu 4'erli diyor, denenmedi).
+
 ### 2026-12-06 · Bağımsız kod denetimi: kodu yazan kendi işini denetlemesin (#221) — **KABUL (sahip kararı; kapsam yalnız kademe 3; pilot atlandı, ölçülmeden kural)**
 
 - **Kimden:** proje sahibi, doğrudan istek (2026-12-06); tek projeye bağlı değil, aile çapında. Tür: yeni-kural. Talep "gerçek olay: yok" diyerek açıldı ve ilk istediği şeyin kural değil ölçüm olduğunu kendisi yazdı ("önce ölç, sonra dene, sonra yaz").

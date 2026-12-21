@@ -1,8 +1,8 @@
 # Pano
 
-Son güncelleme: 2026-12-06
+Son güncelleme: 2026-12-21
 
-**Kısa cevap:** Talep #221 kabul edildi (sahip kararı): kademe 3 değişiklikleri (para, yetki kuralı, göç, canlı veri, geri alınamaz iş) kodu yazandan bağımsız Kalite Müdürü denetler. Kural `standartlar/bagimsiz-kod-denetimi-standardi.md`; ev kâğıdına tek satırla girdi. Pilot atlandı; yakalama oranı ölçülmeden kural oldu. Her proje yol listesini ve Kalite Müdürü kartını kendi oturumunda yazar.
+**Kısa cevap:** Dört talep kabul edildi (sahip, 2026-12-21): #233 sorular seçenekli soru kartıyla sorulur, #228 işe başlamadan açık PR ve birleşmemiş dala bakılır, #229 görsel değişiklik hedef ölçüde görülür, #231 ekran sade olur. Metinler `iletisim-standardi.md`, `es-zamanli-calisma-standardi.md`, `arayuz-standardi.md`; ev kâğıdına iki satır girdi (1249/1250 kelime, bütçe dolu). Sahip makinede ev kâğıdını uygulayacak.
 
 ## Departmanlar
 
@@ -24,9 +24,11 @@ Yok.
 
 ### Elle
 
-Yok.
+- Ev kâğıdını makineye uygula (#228/#229/#231/#233 PR'ı birleşip canlı kopya tazelenince): `node setup/setup-machine.js --uygula`
 
 ## Son bitenler
+
+- 2026-12-21 · #228, #229, #231, #233 kabul (sahip kararı). #233'ün ilk metni "bir mesajda tek soru" idi; sahip düzeltti: birden çok soru seçenekli kartlarla sorulur. #228 yalnız metin, bekçi yapılmadı. Ev kâğıdı 1228 → 1249 kelime (sınır 1250); sonraki ekleme kısaltma ya da sınır kararı ister. Etki ölçülmedi.
 
 - 2026-12-06 · #221 kabul (sahip kararı): bağımsız kod denetimi standardı yazıldı, kapsam yalnız kademe 3. Önce kaçak hata ölçüldü (`docs/kacak-hata-olcumu.md`: 3/86 ve 36/541; 36'nın 27'si doğrulanmadı). Sahip önce pilot dedi, aynı gün pilottan vazgeçti; pilot tarifi kaldırıldı. Kalite Müdürü kartı hiçbir projede yok.
 - 2026-12-06 · #221 dağıtımı (sahip kararı): ev kâğıdına tek satır, "Alt ajan açarken" madde 12. Toplam 1199 → 1228 kelime; sınır 1250 oldu (sayıyı Genel Müdür seçti). Sahip aynı gün makineye uyguladı; ev kâğıdı güncel, kanca testleri yeşil.
