@@ -51,9 +51,14 @@ function planFiles(sourceFiles, targetFiles, sameContent = () => false) {
 function planSettings(settingsText, sourceFiles, registry = REGISTRY) {
   const missing = [];
   const stale = [];
+  // Birden çok olaya bağlanan dosya olay olay aranır; adının bir yerde geçmesi yetmez.
+  let hooks = null;
+  try { hooks = JSON.parse(settingsText).hooks || {}; } catch { /* JSON değil: yalnız ad aranır */ }
   for (const { file, event } of registry) {
     if (!sourceFiles.includes(file)) continue;
-    if (!settingsText.includes(file)) missing.push({ file, event });
+    const perEvent = hooks && registry.filter((r) => r.file === file).length > 1;
+    const where = perEvent ? JSON.stringify(hooks[event] || []) : settingsText;
+    if (!where.includes(file)) missing.push({ file, event });
   }
   for (const m of settingsText.matchAll(/hooks\/([A-Za-z0-9_.-]+\.js)/g)) {
     const file = m[1];
@@ -85,6 +90,8 @@ const REGISTRY = [
   { file: 'session-start.js', event: 'SessionStart' },
   { file: 'guard-files.js', event: 'PreToolUse' },
   { file: 'guard-code-language.js', event: 'PreToolUse' },
+  { file: 'guard-ui-text.js', event: 'SessionStart' },
+  { file: 'guard-ui-text.js', event: 'SubagentStart' },
   { file: 'guard-ui-text.js', event: 'PostToolUse' },
   { file: 'guard-bash.js', event: 'PreToolUse' },
   { file: 'guard-agent.js', event: 'PreToolUse' },
@@ -92,6 +99,8 @@ const REGISTRY = [
   { file: 'stop-debt-push.js', event: 'Stop' },
   { file: 'stop-schema-doc.js', event: 'Stop' },
   { file: 'stop-shell-command.js', event: 'Stop' },
+  { file: 'guard-ui-text.js', event: 'Stop' },
+  { file: 'guard-ui-text.js', event: 'SubagentStop' },
 ];
 
 // SAF: eski adlari yenileriyle degistirir. Yalniz hooks/ yolundaki adlara dokunur.

@@ -48,6 +48,20 @@ expect('çift boşluk', rules('Teklif  açılamadı.'), ['cift-bosluk']);
 expect('proje sözlüğü', rules('İş emrini basın.', { terms: [{ avoid: 'iş emri', use: 'refakat kartı' }] }), ['sozluk']);
 expect('korunan metin denetlenmez', rules('Teklif hâlâ eski fiyatla.', { protected: ['eski fiyatla'] }), []);
 
+console.log('— hitapta yanlış alarmlar (2026-12-28 aile okuması)');
+expect('büyük harfli veri sözcüğü', rules('SİZİN', sen), []);
+expect('iki kişiye seslenen çoğul', rules('Aynı anda oynayın, kodla bağlanın', sen), []);
+expect('kullanıcının sorduğu soru', rules('Bildirim gönderiyor musunuz?', sen), []);
+expect('"istiyor musunuz" yine yakalanır', rules('Silmek istiyor musunuz?', sen), ['hitap']);
+
+console.log('— veritabanı iletisi');
+const sql = "-- raise exception 'Yorumdaki ileti...';\nraise notice 'Göç bitti...';\nraise exception 'Kayıt bulunamadı: %', v;";
+expect('yalnız kullanıcı iletisi okunur', extract(sql, 'm.sql').map((t) => [t.line, t.text]), [[3, 'Kayıt bulunamadı: {}']]);
+expect('göç toplu taramada sayılmaz', scan.isScanned('supabase/migrations/1.sql'), false);
+expect('göç değişiklik denetiminde okunur', scan.isScanned('supabase/migrations/1.sql', [], { migrations: true }), true);
+expect('göç iletisi durdurmaz', scan.scanSource('migrations/1.sql', "raise exception 'Kayıt açılamadı...';", siz).map((f) => f.blocking), [false]);
+expect('kesin kurallar', scan.scanSource('a.ts', literal('Açılıyor...'), siz).map((f) => f.blocking), [true]);
+
 console.log('— çıkarma');
 const texts = (source, file) => extract(source, file).map((t) => t.text);
 expect('JSX cümlesi birleşir', texts('export const A = () => <p>Teklif <b>{name}</b> için hazır.</p>;', 'a.tsx'), ['Teklif {} için hazır.']);
@@ -88,6 +102,7 @@ fs.writeFileSync(path.join(root, 'yeni', 'b.ts'), 'export const b = "Açılıyor
 const found = (result) => result.findings.map((f) => `${f.file}:${f.line}`).sort();
 expect('bütün tarama', found(scan.scanDirectory(root)), ['a.ts:1', 'a.ts:2', 'yeni/b.ts:1']);
 expect('--diff yalnız eklenen ve izlenmeyen satırlar', found(scan.scanDirectory(root, { diffRef: 'HEAD' })), ['a.ts:2', 'yeni/b.ts:1']);
+expect('yeni metin listesi', scan.newTexts(root).map((t) => `${t.file}:${t.line} ${t.text}`).sort(), ['a.ts:2 Yeni yükleniyor...', 'yeni/b.ts:1 Açılıyor...']);
 fs.writeFileSync(path.join(root, '.snn-ekran-dili.json'), '{ "ownChecker": true }');
 expect('projenin kendi denetçisi varsa çalışmaz', scan.scanDirectory(root).findings.length, 0);
 fs.rmSync(root, { recursive: true, force: true });

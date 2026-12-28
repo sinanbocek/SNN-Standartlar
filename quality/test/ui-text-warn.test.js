@@ -36,9 +36,22 @@ expect('gitignore dosyası atlanır', lines('gizli.ts'), []);
 expect('olmayan dosya', lines('yok.ts'), []);
 
 const note = warning.warnMessage(warning.inspect(path.join(root, 'yeni.ts')).findings, 'yeni.ts');
-expect('not engel olmadığını söyler', note.includes('ENGEL DEĞİLDİR'), true);
+expect('not engel olmadığını söyler', note.includes('engel değildir'), true);
 expect('not muafiyet yolunu söyler', note.includes('ekran-dili-izin:'), true);
 expect('bulgu yoksa not yok', warning.warnMessage([], 'a.ts'), '');
+expect('kesin bulgu işaretlenir', note.includes('uc-nokta · kesin'), true);
+
+console.log('— hatırlatma');
+const terms = Array.from({ length: 40 }, (_, i) => ({ avoid: `eski ad ${i}`, use: `yeni ad ${i}` }));
+const full = warning.reminderText({ address: 'siz', terms }, { guide: 'docs/ses-rehberi.md' });
+expect('hitap, rehber ve liste isteği var', ['"siz"', 'docs/ses-rehberi.md', 'liste olarak yaz', '"ekran-dili-izin" yorumlarını'].every((s) => full.includes(s)), true);
+expect('uzun sözlükte bile kısa kalır', warning.wordCount(full) <= warning.MAX_WORDS, true);
+expect('sözlük terimi girer', full.includes('"eski ad 0" yerine "yeni ad 0"'), true);
+expect('kendi denetçisi olan projede rehberine yönlendirir', warning.reminderText({ ownChecker: true }, { guide: 'docs/ses-rehberi.md' }).includes('kendi ses rehberine'), true);
+expect('ekran metni olan projede hatırlatır', warning.reminderFor(root).includes('[ekran dili]'), true);
+write('.snn-ekran-dili.json', '{ "exclude": ["**"] }');
+expect('ekran metni olmayan projede sessiz', warning.reminderFor(root), '');
+expect('git deposu değilse sessiz', warning.reminderFor(os.tmpdir()), '');
 fs.rmSync(root, { recursive: true, force: true });
 
 console.log(fail ? `\n✗ ${fail} test başarısız` : '\n✓ tümü geçti');
