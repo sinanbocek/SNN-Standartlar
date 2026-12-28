@@ -115,43 +115,68 @@ Ses rehberi ve denetçi çekirdeğe girmez: çekirdek uygulama çalışırken y�
 
 ## Makine denetimi
 
-Denetçi kaynak koddaki kullanıcı metnini tarar. Ajan bir dosya yazınca kanca (`hooks/guard-ui-text.js`) yeni satırlar için uyarı notu ekler.
+Denetçi kaynak koddaki kullanıcı metnini tarar. Kanca (`hooks/guard-ui-text.js`) onu dört aşamada kullanır (sahip onayı, 2026-12-28):
+
+| Aşama | Ne olur | Durdurur mu |
+|---|---|---|
+| Oturum ve alt ajan açılışı | Kısa kural hatırlatması, ilk satır yazılmadan | Hayır |
+| Dosya yazılınca | Yeni metindeki bulgu için uyarı notu | Hayır |
+| İş sonu (kapı) | Bu ajanın yazdığı yeni metinde kesin hata kaldıysa iş bitmez | **Evet** |
+| Yeni metin listesi (`--new-texts`) | Eklenen kullanıcı metinleri tek listede; hatırlatma ajandan bunu ister | Hayır |
 
 ```bash
 node quality/ui-text-scan.js <klasör>
 node quality/ui-text-scan.js <klasör> --diff <ref>
+node quality/ui-text-scan.js <klasör> --new-texts --diff <ref>
 ```
 
-- Hepsi **uyarı kipindedir**: yazar, durdurmaz.
-- Muafiyet, satıra ya da bir üstüne yorumla yazılır: `ekran-dili-izin: <neden>`. Nedensiz muafiyet yazılmaz.
+| Uyarı adı | Baktığı şey | Madde | Kapıda durdurur |
+|---|---|---|---|
+| `hitap` | Profildeki hitaba uymayan "sen" ya da "siz" | Proje profili | Evet (profilde karar varsa) |
+| `sozluk` | Profilde "yazılmaz" denen ad | 9 | Evet |
+| `uc-nokta`, `uzun-cizgi`, `cift-bosluk` | Yazım | 13 | Evet |
+| `uzun-cumle` | 20 sözcüğü geçen cümle | 13 | Hayır |
+| `teknik-sozcuk` | Bilgisayar sözü, arayüzde İngilizce sözcük | 2 | Hayır |
+| `kacamak-hata` | "Beklenmeyen bir hata" deyip ne yapılacağını söylemeyen cümle | 5 | Hayır |
+| `yuklemsiz` | Yüklemsiz biten cümle | 4 | Hayır |
+
+- **İzin yorumu kapıyı açar.** Satıra ya da bir üstüne `ekran-dili-izin: <neden>` yazılır; nedensiz izin sayılmaz. İş sonunda yazılan izinler, yeni metin listesiyle birlikte sahibe söylenir.
+- **Veritabanı göçündeki kullanıcı iletisi** yalnız yeni satırda denetlenir ve yalnız uyarı verir.
+- **Taranmayan yerler elle denetlenir:** testler, `docs/`, `scripts/`, örnek veri ve toplu taramada göç dosyaları.
+
+**Bilinen sınırlar:**
+
+- Kabuk komutuyla (Bash) yazılan dosyayı kapı görmez.
+- Ajan dosyaya ilk dokunmadan önce commit'siz duran satır da yeni sayılır.
+- Kapı aynı bitişte ikinci kez durdurmaz; uyarı bırakır.
+- Kendi denetçisi olan projede (`ownChecker`) aile uyarısı ve kapısı çalışmaz.
 - **Makine anlamı ve tonu göremez.** Cümlenin anlaşılıp anlaşılmadığını, yetki ile arızanın karışıp karışmadığını, ekrandaki tekrarı insan ya da ajan okuyarak denetler.
 
-Makinenin baktığı şeyler:
+**Ölçüm (2026-12-28, 15 projenin yerel kopyası):** toplam 673 uyarı. Furkan-Ambalaj-Teklif kendi denetçisini kullandığı için sayılmadı; SNN-Games-Bizim-Sube yerelde yok.
 
-| Uyarı adı | Baktığı şey | Madde |
-|---|---|---|
-| `hitap` | Profildeki hitaba uymayan "sen" ya da "siz" | Proje profili |
-| `teknik-sozcuk` | Bilgisayar sözü, arayüzde İngilizce sözcük | 2 |
-| `kacamak-hata` | "Beklenmeyen bir hata" deyip ne yapılacağını söylemeyen cümle | 5 |
-| `yuklemsiz` | Yüklemsiz biten cümle | 4 |
-| `sozluk` | Profilde "yazılmaz" denen ad | 9 |
-| `uzun-cumle`, `uzun-cizgi`, `uc-nokta`, `cift-bosluk` | Yazım | 13 |
+Durduran kurallar (son koşu; "—" = bildirilmedi):
 
-**Taranmayan yerler elle denetlenir:** veritabanı göç dosyaları (dolayısıyla veritabanı iletileri), testler, `docs/`, `scripts/` ve örnek veri. Yalnız JavaScript, TypeScript, HTML, CSS ve uygulama bildirim dosyası (`.webmanifest`) okunur.
+| Uyarı | Bulgu | Okunan | Yanlış alarm | Belirsiz |
+|---|---:|---:|---:|---:|
+| `hitap` | 37 | 37 | 0 | 3 |
+| `uc-nokta` | 236 | 60 | 0 | — |
+| `uzun-cizgi` | 127 | 60 | 1 | 2 |
+| `cift-bosluk`, `sozluk` | 0 | — | — | — |
 
-**Ölçüm (2026-12-28, 15 projenin yerel kopyası):** 683 uyarı. Furkan-Ambalaj-Teklif kendi denetçisini kullandığı için sayılmadı; SNN-Games-Bizim-Sube yerelde yok. Kural başına en çok 15 rastgele bulgu okundu (okuma, birkaç küçük düzeltmeden önceki 681 bulguluk koşudandır):
+`hitap` düzeltmeden önce 45 bulguda 8 yanlış alarm veriyordu. Kalan 37 bulgunun 30'u SNN-Games-Pulmaca `site/sss.html` dosyasındadır: sayfa "siz" der, profil "sen". **Sahip kararı bekliyor.**
+
+Yalnız uyaran kurallar (bulgu sayısı 683'lük, okuma 681'lik önceki koşudan; kural başına en çok 15 bulgu okundu):
 
 | Uyarı | Bulgu | Gerçek | Yanlış alarm | Belirsiz |
 |---|---:|---:|---:|---:|
-| `uc-nokta` | 236 | 15 | 0 | 0 |
-| `uzun-cizgi` | 127 | 14 | 0 | 1 |
 | `teknik-sozcuk` | 123 | 11 | 1 | 3 |
 | `uzun-cumle` | 73 | 14 | 1 | 0 |
 | `kacamak-hata` | 60 | 4 | 3 | 8 |
-| `hitap` | 46 | 12 | 2 | 1 |
 | `yuklemsiz` | 18 | 10 | 1 | 4 |
 
 En zayıf uyarı `kacamak-hata`: metnin ekrana mı kayda mı gittiği tek satırdan her zaman anlaşılmıyor. Hitabı kararsız dört projede `hitap` çalışmaz. Kaçırılan metinler ölçülmedi.
+
+**Gerçek oturum denemesi (2026-12-28, geçici depo, Haiku):** beş kanca olayı da çalıştı; ayrı çalışma kopyasındaki alt ajan da bitişte durduruldu. Aynı iş (8 fatura iletisi) ikişer kez yazdırıldı. Kancasız iki denemede de "sunucu" ekrana girdi ve yetki iletisi ne yapılacağını söylemedi; kancalı iki denemede bunlar olmadı. Kancalı birinde "Beklenmeyen bir sorun oluştu" yine yazıldı. Örnek küçüktür, oran çıkarılamaz.
 
 ## Nasıl uygulanır
 
@@ -162,4 +187,5 @@ En zayıf uyarı `kacamak-hata`: metnin ekrana mı kayda mı gittiği tek satır
 - Kuralların sahibin düzeltme sayısını azaltıp azaltmadığı.
 - Kullanıcıların metinleri daha iyi anlayıp anlamadığı.
 - Furkan dışındaki projelerde madde 3–13'ün karşılığı.
+- Kapının gerçek işlerde kaç kez durdurduğu ve kaçının haksız olduğu.
 - Hitap tablosundaki sayım kaba desenledir; cümleler tek tek okunmadı.

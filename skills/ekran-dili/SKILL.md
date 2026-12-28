@@ -53,7 +53,13 @@ Cevaplarla `<ev>/.claude/standartlar-canli/ornek/ses-rehberi.md` şablonunu proj
 node "<ev>/.claude/standartlar-canli/quality/ui-text-scan.js" . --diff <ref>
 ```
 
-6. Raporda yeni metinleri liste olarak ver.
+6. İş sonunda yeni ekran metinlerinin listesini al. `<ref>` işe başladığın commit'tir; verilmezse `HEAD` alınır ve commit attıysan liste boş çıkar.
+
+```bash
+node "<ev>/.claude/standartlar-canli/quality/ui-text-scan.js" . --new-texts --diff <ref>
+```
+
+7. Raporda bu listeyi ve yazdığın her `ekran-dili-izin` yorumunu (dosya, neden) sahibe söylenecek biçimde ver.
 
 ## Kip B: var olan projeyi toplu taramak
 
@@ -65,7 +71,7 @@ Sıra bozulmaz: **tara, grupla, tabloyu göster, onay al, tek seferde uygula.** 
 node "<ev>/.claude/standartlar-canli/quality/ui-text-scan.js" <klasör>
 ```
 
-2. **Elle oku.** Denetçi anlamı ve tonu göremez; veritabanı göç dosyalarını da taramaz. Ana ekranları, hata durumlarını, onay pencerelerini ve belge çıktılarını ayrıca gözden geçir. Neye bakmadığını yaz.
+2. **Elle oku.** Denetçi anlamı ve tonu göremez; toplu tarama veritabanı göç dosyalarını da okumaz. Ana ekranları, hata durumlarını, onay pencerelerini ve belge çıktılarını ayrıca gözden geçir. Neye bakmadığını yaz.
 3. **Grupla:** kural ya da konu başına (terim, yüklemsiz uyarı, hata mesajı, hitap). Yanlış alarmları ayır ve sayısını yaz.
 4. **Önce/sonra tablosu:** dosya ve satır, önce, sonra, neden. Tablo uzunsa projede bir dosyaya yaz.
    - Hukuki ve müşteriye giden firma cümleleri **ayrı tabloda** durur; her biri sahip onayı ister.
@@ -77,6 +83,10 @@ node "<ev>/.claude/standartlar-canli/quality/ui-text-scan.js" <klasör>
 8. **Yeniden tara ve testleri çalıştır.** Uzayan metinler için ekrana bak (`arayuz-standardi.md` §2.2).
 9. Raporla: kaç metin değişti, kaçı onay bekliyor, neye bakılmadı.
 
-## Makine uyarısı gelince
+## Makine uyarısı ya da kapı gelince
 
-Kanca ve denetçi uyarı kipindedir. Uyarı doğruysa metni düzelt. Yanlışsa ya da metin bilerek öyleyse satıra `ekran-dili-izin: <neden>` yorumu yaz. Aynı yanlış alarm yineliyorsa `standart-talep` becerisiyle bildir.
+- **Yazarken gelen uyarı** durdurmaz. Doğruysa metni hemen düzelt. "Kesin" işaretli olanlar düzelmeden iş bitmez.
+- **İş sonu kapısı** durdurursa listelenen satırları düzelt. Metin bilerek öyleyse satıra ya da üstüne `ekran-dili-izin: <neden>` yaz; kapı açılır. İzni raporda söyle.
+- Kapı yalnız senin yazdığın yeni metne bakar. Eski metni bu iş için toplu değiştirme.
+- Kapı görmese de sorumluluk sürer: kabuk komutuyla yazdığın metni adım 5 ile kendin denetle.
+- Aynı yanlış alarm yineliyorsa `standart-talep` becerisiyle bildir.

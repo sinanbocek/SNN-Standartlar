@@ -20,7 +20,7 @@ Yok.
 
 ### Karar
 
-- #236 ekran dili paketi hazır, yalnız yerel dalda (`feat/ekran-dili-paketi`): yayın onayı, dört projenin hitabı (Gunum-Var, SNN-ihale-ozet, SNN-Portfoy-Yonetimi, trade-kasa), çekirdeğe tarih cümlesi talebi.
+- #236 ekran dili paketi hazır (standart, şablon, beceri, denetçi, baştan hatırlatma, iş sonu kapısı), yalnız yerel dalda (`feat/ekran-dili-paketi`): yayın onayı, dört projenin hitabı (Gunum-Var, SNN-ihale-ozet, SNN-Portfoy-Yonetimi, trade-kasa), Pulmaca SSS sayfasının hitabı, çekirdeğe tarih cümlesi talebi.
 
 ### Elle
 
