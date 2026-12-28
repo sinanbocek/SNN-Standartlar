@@ -33,6 +33,25 @@ Bunlar `standartlar/olcum-standardi.md`'nin talep tarafındaki karşılığıdı
 
 ## Kararlar
 
+### 2026-12-28 · Ekran dili: kullanıcının okuduğu metin için ortak standart, proje profili ve beceri (#236) — **KABUL (yön: sahip, 2026-12-28; metin taslak, yayın onayı bekliyor)**
+
+- **Kimden:** haftalık bellek derleme görevi (2026-12-28) ve aynı gün proje sahibinin isteği. Tür: yeni-kural.
+- **Sahibin isteği (özet):** bir projede yapılan ses rehberi öteki projelerde de paket olarak kullanılsın; arayüzde kullanıcının gördüğü bütün metinler buna göre şekillensin; belki bir kısmı SNN-Abacus-Core'a konsun; amaç insanların anlayacağı metinleri mümkün olduğunca otomatik üretmek. Sahip ayrıntılı metni **henüz görmedi**.
+- **Dört şart:**
+  1. Gerçek olay: **TUTTU.** Furkan-Ambalaj-Teklif 2026-12-22 ve 12-24 (ekran cümlesi programın işleyişini anlatıyordu; yarım uyarı cümleleri); SNN-Ihale-Maliyet-Teklif-Yonetimi 2026-09-15 (anlaşılmayan başlık); SNN-Siparis 2026-09-25 (terimler sahibin diline çevrildi). En güçlü vaka Furkan'dır; öteki ikisi terim düzeltmesidir.
+  2. Ölçülmüş çıktı: **KISMEN.** Ekran yazısının diliyle ilgili kural yoktu: `iletisim-standardi.md` yalnız sohbeti, `arayuz-standardi.md` §3 yalnız yazının miktarını kapsar; `snn-metin-yazari` becerisi uygulama ekranını dışarıda bırakır. Hitap sayımı (2026-12-28, `origin/main`, cümle sayısı, kaba desenle): dört projede "sen" ve "siz" karışık (tablo standartta). Kuralların etkisi ölçülmedi.
+  3. Denenmiş alternatif: proje notu ve projenin kendi rehberi yalnız o projede geçerli kaldı.
+  4. Kaç projeyi etkiliyor: vaka üç projede; hitap karışıklığı dört projede. Aile genelinde bulgu sayısı bu girişte yok.
+- **Karar:** üç katman.
+  1. Ortak kural: yeni `standartlar/ekran-dili-standardi.md`. Talep `arayuz-standardi.md` içine bölüm önermişti; ayrı standart seçildi, çünkü kapsam PDF, e-posta, bildirim ve veritabanı iletisine uzanıyor. §3 sonuna yönlendirme ve kontrol listesine bir madde eklendi.
+  2. Proje profili: `docs/ses-rehberi.md` (şablon `ornek/ses-rehberi.md`) ve makine ayarı (aile profilleri `quality/data/ui-voice-profiles.json`, projenin `.snn-ekran-dili.json` dosyası önce gelir). Hitabı ve sözlüğü proje belirler; çelişkide proje kuralı önce gelir; bir uygulamada iki hitap karışmaz.
+  3. Beceri: `skills/ekran-dili` (yazma ve toplu tarama; toplu değişiklik sahip onayından sonra). Sosyal medya ve tanıtım `snn-metin-yazari` becerisinde kalır.
+- **Çekirdek (daraltıldı):** yalnız cümle kuran işlevler çekirdeğe aday; rehber ve denetçi girmez (çalışma zamanı kodu, `AI-RULES.md` §4.1). Kod okunarak görüldü (2026-12-28): numara + ek, sayı + ek ve liste birleştirme çekirdekte **zaten var** (`text.properNounSuffix`, `text.suffix`, `text.join`). Geriye yalnız cümle içi tarih ve saat işlevi aday kalıyor. **Çekirdek talebi açılmadı; sahip onayı gerekir.**
+- **Makine denetimi:** uyarı kipinde denetçi ve yazarken uyaran kanca, Yazılım Müdürü'nde. Anlamı ve tonu göremez; veritabanı göç dosyalarını, testleri, `docs/` ve `scripts/` altını taramaz (kod okunarak görüldü, 2026-12-28). Gizlilik ve koşul metinlerinde hitap ve teknik sözcük uyarısı vermez; standartta "siz" ayrık durumu olarak yazıldı. Ölçüm sonucu standartta Genel Müdür'e bırakıldı.
+- **Ev kâğıdı:** değişmedi (kelime bütçesi dolu).
+- **Sahip kararı bekleyen:** metnin yayını; dört projenin hitabı; çekirdek talebi; ev kâğıdı satırı.
+- **Ölçülmedi:** sahip düzeltmelerinin azalıp azalmadığı; kullanıcıların anlayışı; madde 3–13'ün Furkan dışındaki karşılığı.
+
 
 ### 2026-12-21 · Ekran sade olur: ilk gereken görünür, bilgi bir kez yazılır, işlev kısılmaz (#231) — **KABUL (sahip, 2026-12-21; önerilen seçenek)**
 
