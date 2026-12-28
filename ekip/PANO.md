@@ -1,6 +1,6 @@
 # Pano
 
-Son güncelleme: 2026-12-21
+Son güncelleme: 2026-12-28
 
 **Kısa cevap:** Dört talep kabul edildi (sahip, 2026-12-21): #233 sorular seçenekli soru kartıyla sorulur, #228 işe başlamadan açık PR ve birleşmemiş dala bakılır, #229 görsel değişiklik hedef ölçüde görülür, #231 ekran sade olur. Metinler `iletisim-standardi.md`, `es-zamanli-calisma-standardi.md`, `arayuz-standardi.md`; ev kâğıdına iki satır girdi (1249/1250 kelime, bütçe dolu). Sahip makinede ev kâğıdını uygulayacak.
 
@@ -20,7 +20,7 @@ Yok.
 
 ### Karar
 
-Yok.
+- #236 ekran dili paketi hazır, yalnız yerel dalda (`feat/ekran-dili-paketi`): yayın onayı, dört projenin hitabı (Gunum-Var, SNN-ihale-ozet, SNN-Portfoy-Yonetimi, trade-kasa), çekirdeğe tarih cümlesi talebi.
 
 ### Elle
 
