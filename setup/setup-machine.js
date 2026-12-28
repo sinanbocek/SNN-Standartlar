@@ -85,6 +85,7 @@ const REGISTRY = [
   { file: 'session-start.js', event: 'SessionStart' },
   { file: 'guard-files.js', event: 'PreToolUse' },
   { file: 'guard-code-language.js', event: 'PreToolUse' },
+  { file: 'guard-ui-text.js', event: 'PostToolUse' },
   { file: 'guard-bash.js', event: 'PreToolUse' },
   { file: 'guard-agent.js', event: 'PreToolUse' },
   { file: 'stop-gate.js', event: 'Stop' },
