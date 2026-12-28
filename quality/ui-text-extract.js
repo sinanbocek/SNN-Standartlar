@@ -315,11 +315,31 @@ function extractCss(source) {
     .map((m) => plain(lineOf, m.index, m[2]));
 }
 
+/**
+ * Veritabanı göçünde kullanıcıya giden ileti: "raise exception '…'" ve "message = '…'".
+ * "raise notice / log / debug" geliştirici iletisidir, okunmaz.
+ */
+function extractSql(source) {
+  const lineOf = lineFinder(source);
+  // Yorumlar boşlukla değiştirilir; dizge içindeki "--" korunur, satır numarası kaymaz.
+  const code = source.replace(/'(?:[^']|'')*'|--[^\n]*|\/\*[\s\S]*?\*\//g, (m) => (m.startsWith("'") ? m : m.replace(/[^\n]/g, ' ')));
+  const out = [];
+  for (const m of code.matchAll(/(?:\braise\s+(?:exception\s+)?|\bmessage\s*=\s*)'((?:[^']|'')*)'/gi)) {
+    const raw = m[1].replaceAll("''", "'").replace(/%%|%/g, (p) => (p === '%' ? HOLE : '%'));
+    const text = raw.replace(/\s+/g, ' ').trim();
+    if (!/\s/.test(text) || !looksLikeText(text)) continue;
+    const start = m.index + m[0].indexOf("'");
+    out.push({ line: lineOf(start), endLine: lineOf(m.index + m[0].length - 1), text, raw: raw.includes('\n') ? null : raw.trim(), ui: true, legal: false, sql: true });
+  }
+  return out;
+}
+
 const KINDS = [
   [/\.(ts|tsx|js|mjs|mts|jsx|cjs)$/i, extractScript],
   [/\.html$/i, extractHtml],
   [/\.css$/i, extractCss],
   [/\.webmanifest$/i, extractManifest],
+  [/\.sql$/i, extractSql],
 ];
 
 const extractorFor = (path) => KINDS.find(([pattern]) => pattern.test(path))?.[1] ?? null;
@@ -329,4 +349,4 @@ function extract(source, path) {
   return fn ? fn(source.replace(/^\uFEFF/, ''), path) : [];
 }
 
-module.exports = { extract, extractorFor, extractScript, extractHtml, extractCss, extractManifest };
+module.exports = { extract, extractorFor, extractScript, extractHtml, extractCss, extractManifest, extractSql };

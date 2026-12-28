@@ -1,4 +1,5 @@
-// Ekran dili çekirdek kuralları (SAF). Hepsi UYARI'dır; hiçbiri işi durdurmaz.
+// Ekran dili çekirdek kuralları (SAF). Yazarken hepsi uyarıdır. `blocking: true` olanlar kesin kurallardır:
+// yeni metinde kaldıysa iş sonu kapısı (quality/ui-text-gate.js) durdurur.
 // Kural metni: standartlar/ekran-dili-standardi.md · Projeye özel sözlük profilde durur (terms).
 // Metinde "{}" değişkenin yeridir.
 'use strict';
@@ -53,12 +54,19 @@ const SECOND_PLURAL = [
   words('\\p{L}{2,}(?:[ıiuü]rsanız|[ıiuü]rseniz|arsanız|erseniz)'),
 ];
 
+// Birden çok kişiye seslenen "-in" çoğuldur, "siz" değil ("Aynı anda oynayın").
+const PLURAL_AUDIENCE = /(?<![\p{L}])(?:aynı anda|birlikte|beraber|sırayla|ikiniz)(?![\p{L}])/u;
+// Sık sorulan sorularda kullanıcının bize sorduğu soru ("Bildirim gönderiyor musunuz?"). "İstiyor musunuz?" sayılır.
+const PROVIDER_QUESTION = /(?<!ist)[ıiuü]yor(?: mu)?sunuz\s*\?$/u;
+
 function addressViolation(text, { address, legal }) {
   // Gizlilik ve koşul metinleri hukuk dilidir; "sen" diyen üründe de "siz" kalır.
   if (!address || legal) return false;
+  // Tek başına büyük harfli sözcük veridir (bulmaca listesindeki "SİZİ"), hitap değil.
+  if (/^\p{Lu}+$/u.test(text)) return false;
   const t = lower(text);
   if (address === 'siz') return SECOND_SINGULAR.some((p) => p.test(t)) || bareImperative(text);
-  return SECOND_PLURAL.some((p) => p.test(t));
+  return !PLURAL_AUDIENCE.test(t) && !PROVIDER_QUESTION.test(t) && SECOND_PLURAL.some((p) => p.test(t));
 }
 
 // ─── teknik-sozcuk ──────────────────────────────────────────────────────────
@@ -126,7 +134,7 @@ const noPredicate = (text) => {
 
 const RULES = [
   {
-    name: 'hitap', good: 'Aynı üründe tek hitap: profildeki "sen" ya da "siz".',
+    name: 'hitap', blocking: true, good: 'Aynı üründe tek hitap: profildeki "sen" ya da "siz".',
     test: (text, ctx) => addressViolation(text, ctx),
   },
   { name: 'teknik-sozcuk', good: 'Şu an bağlanamıyoruz. Biraz sonra yeniden deneyin.', test: (text, ctx) => technicalWord(text, ctx) },
@@ -135,11 +143,11 @@ const RULES = [
   { name: 'uzun-cumle', good: 'Bir cümle, bir fikir (en çok 20 sözcük).', test: longSentence },
   {
     // Başlık ve sayfa adında ("Gizlilik — SNN Games") çizgiden sonra büyük harf ya da alan adı gelir.
-    name: 'uzun-cizgi', good: 'Cümleyi noktayla ya da iki noktayla böl.',
+    name: 'uzun-cizgi', blocking: true, good: 'Cümleyi noktayla ya da iki noktayla böl.',
     test: (text) => /\p{Ll}[)"”]? +— +(?![\p{Ll}-]+\.\p{Ll})[("“]?\p{Ll}/u.test(text),
   },
-  { name: 'uc-nokta', good: 'Kaydediliyor…', test: (text) => /\p{L}\.\.\./u.test(text) },
-  { name: 'cift-bosluk', good: 'Sözcükler arasında tek boşluk.', test: (_text, { raw }) => /\p{Ll} {2}\p{Ll}/u.test(raw ?? '') },
+  { name: 'uc-nokta', blocking: true, good: 'Kaydediliyor…', test: (text) => /\p{L}\.\.\./u.test(text) },
+  { name: 'cift-bosluk', blocking: true, good: 'Sözcükler arasında tek boşluk.', test: (_text, { raw }) => /\p{Ll} {2}\p{Ll}/u.test(raw ?? '') },
 ];
 
 /** Projenin sözlüğü: [{ avoid, use }] → 'sozluk' bulgusu. Ek alan sözcüğü de kapsar. */
@@ -147,11 +155,11 @@ function termRules(terms = []) {
   return terms.filter((t) => t && t.avoid).map(({ avoid, use }) => {
     const escaped = lower(avoid).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const pattern = new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}\\p{L}*`, 'u');
-    return { name: 'sozluk', good: use ? `"${avoid}" yerine "${use}".` : `"${avoid}" yazılmaz.`, test: (text) => pattern.test(lower(text)) };
+    return { name: 'sozluk', blocking: true, good: use ? `"${avoid}" yerine "${use}".` : `"${avoid}" yazılmaz.`, test: (text) => pattern.test(lower(text)) };
   });
 }
 
-/** Tek metnin bulguları → [{ rule, good }] */
+/** Tek metnin bulguları → [{ rule, good, blocking }] */
 function checkText(item, { address = null, terms = [], protected: kept = [], legal = false } = {}) {
   const { text, raw = null, ui = false } = item;
   if (isNotText(text) || kept.some((p) => text.includes(p))) return [];
@@ -161,7 +169,8 @@ function checkText(item, { address = null, terms = [], protected: kept = [], leg
   for (const rule of [...RULES, ...termRules(terms)]) {
     if (seen.has(rule.name) || !rule.test(text, ctx)) continue;
     seen.add(rule.name);
-    out.push({ rule: rule.name, good: rule.good });
+    // Veritabanı iletisinde geliştirici iletisi ayrılamaz: yalnız uyarı.
+    out.push({ rule: rule.name, good: rule.good, blocking: rule.blocking === true && item.sql !== true });
   }
   return out;
 }
