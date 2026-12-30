@@ -25,7 +25,8 @@
     { "repo": "sinanbocek/EGO-Gayrimenkul", "dir": "EGO-Gayrimenkul" },
     { "repo": "sinanbocek/SNN-Games-Bizim-Sube", "dir": "SNN-Games-Bizim-Sube" },
     { "repo": "sinanbocek/Furkan-Ambalaj-Teklif", "dir": "Furkan-Ambalaj-Teklif" },
-    { "repo": "sinanbocek/SNN-Games-Findino", "dir": "SNN-Games-Findino", "public": true }
+    { "repo": "sinanbocek/SNN-Games-Findino", "dir": "SNN-Games-Findino", "public": true },
+    { "repo": "sinanbocek/Panna-Uretim", "dir": "Panna-Uretim" }
   ],
   "excluded": [
     {
