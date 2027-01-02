@@ -24,11 +24,11 @@ Yok.
 
 ### Elle
 
-- Makineye uygula (#236 ve #228/#229/#231/#233; canlı kopya tazelenince): `node setup/setup-machine.js --uygula`. Ekran dili bekçisi için `settings.json` kaydı da gerekir (`ornek/claude-settings-hooks.json`, beş olay).
+Yok.
 
 ## Son bitenler
 
-- 2027-01-02 · #236 ekran dili paketi kabul ve yayın (sahip): standart, proje şablonu, `ekran-dili` becerisi, denetçi, baştan hatırlatma, iş sonu kapısı. Hitap proje bazında: trade-kasa "sen"; Gunum-Var, SNN-ihale-ozet ve SNN-Portfoy-Yonetimi kendi oturumunda. Kapının gerçek işlerdeki haksız durdurma sayısı ölçülmedi.
+- 2027-01-02 · #236 ekran dili paketi kabul ve yayın (sahip): standart, proje şablonu, `ekran-dili` becerisi, denetçi, baştan hatırlatma, iş sonu kapısı. Hitap proje bazında: trade-kasa "sen"; Gunum-Var, SNN-ihale-ozet ve SNN-Portfoy-Yonetimi kendi oturumunda. Aynı gün makineye kuruldu, kurulu kanca gerçek oturumda çalıştı. Kapının gerçek işlerdeki haksız durdurma sayısı ölçülmedi; ocak 2027 sonunda ölçülecek.
 
 - 2026-12-21 · #228, #229, #231, #233 kabul (sahip kararı). #233'ün ilk metni "bir mesajda tek soru" idi; sahip düzeltti: birden çok soru seçenekli kartlarla sorulur. #228 yalnız metin, bekçi yapılmadı. Ev kâğıdı 1228 → 1249 kelime (sınır 1250); sonraki ekleme kısaltma ya da sınır kararı ister. Etki ölçülmedi.
 
