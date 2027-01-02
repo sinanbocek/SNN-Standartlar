@@ -18,6 +18,10 @@ expect('kaynakta olup hedefte olmayan kopyalanır', p.copy.sort(), ['debt-sync.j
 expect('hedefte olup kaynakta olmayan silinir', p.remove.sort(), ['borc-senkron.js', 'lib/ortak.js']);
 expect('aynı içerik kopyalanmaz', m.planFiles(['a.js'], ['a.js'], () => true).copy, []);
 expect('farklı içerik kopyalanır', m.planFiles(['a.js'], ['a.js'], () => false).copy, ['a.js']);
+{
+  const one = JSON.stringify({ hooks: { PostToolUse: [{ hooks: [{ command: 'node "C:/u/.claude/hooks/guard-ui-text.js"' }] }] } });
+  expect('çok olaylı bekçinin eksik olayları sayılır', m.planSettings(one, ['guard-ui-text.js']).missing.map((x) => x.event), ['SessionStart', 'SubagentStart', 'Stop', 'SubagentStop']);
+}
 expect('boş hedefe hepsi kopyalanır', m.planFiles(SRC, [], () => false).copy.length, 3);
 expect('boş hedefte silinecek yok', m.planFiles(SRC, [], () => false).remove, []);
 

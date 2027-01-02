@@ -13,6 +13,7 @@ Bu makine kaybolsaydı **7 kapı birden** susardı:
 | `guard-files` | `.env`, özel anahtar, servis hesabı yazımı ve 7 sır deseni serbest kalır |
 | `guard-bash` | 8 yıkıcı komut kalıbı ve birleştirme kapısı düşer |
 | `guard-code-language` | Kod dili uyarısı susar |
+| `guard-ui-text` | Ekran dili hatırlatması, yazım uyarısı ve iş sonu kapısı susar — 2026-12-28'de eklendi (beş olay: SessionStart, SubagentStart, PostToolUse, Stop, SubagentStop), sayım öncesinde yoktu |
 | `guard-agent` | Alt ajan model/seviye uyarısı susar — 2026-10-09'da eklendi (#121), sayım öncesinde yoktu |
 | `session-start` | Açılış özeti ve uyum ölçümü yok — **ve canlı kopya güncellemesi buradan tetiklendiği için kurallar donar** |
 | `stop-gate` | Kırmızı tiple "bitti" denebilir |
@@ -50,6 +51,7 @@ Bugün depoda duran beceriler:
 | `standart-talep` | Bu projeden ortak depoya **talep/yanlış alarm bildirimi** gönderir |
 | `oturum-teshis` | Bir oturumda ne ters gittiğini kayıttan satır kanıtıyla çıkarır (`docs/oturum-teshisi.md`) |
 | `git-temizlik` | Oturumun projesindeki açık issue, PR, Dependabot uyarısı ve silinmemiş dalları ölçer, müdürlere dağıtır, birleştirir, sahibe tek brif yazar (talep #191) |
+| `ekran-dili` | Kullanıcının okuduğu metni yazar ya da projeyi toplu tarar; toplu değişiklik sahip onayından sonra (`standartlar/ekran-dili-standardi.md`, #236) |
 
 **Silme kuralı (en riskli davranış).** `~/.claude/skills` altında bize ait **olmayan** beceriler de
 bulunur (eklenti kısayolları gibi). Bu yüzden silme yalnız **bizim beceri klasörlerimizin içinde**

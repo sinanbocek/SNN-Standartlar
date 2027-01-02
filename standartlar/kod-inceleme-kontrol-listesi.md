@@ -17,6 +17,8 @@ Bir değişiklik birleştirilmeden önce sorulan sorular. Her madde **evet/hayı
 
 - [ ] Yeni uyarı, rozet ya da durum rengi eklendi mi? Amber/turuncu var mı? (Uyarı: mavi-gri, mavi, menekşe · hata: kırmızı)
       → `standartlar/arayuz-standardi.md` (vaka: GHS-Panel 2026-09-16, SNN-Siparis 2026-09-25 — sahip iki projede ayrı ayrı geri çevirdi)
+- [ ] **Kullanıcının okuduğu yeni ya da değişen metin var mı? Sistemin içini değil, ne göreceğini ya da ne yapacağını söylüyor mu; hitap ve adlar projenin ses rehberine uyuyor mu?**
+      → `standartlar/ekran-dili-standardi.md` (vaka: Furkan-Ambalaj-Teklif 2026-12-22, ekran cümlesi programın işleyişini anlatıyordu; #236)
 
 ## Adlandırma
 

@@ -13,6 +13,7 @@ SNN projelerinin ortak çalışma standartları ve **teknik borç kütüphanecis
 | `standartlar/teknik-borc-standardi.md` | Borç kaydının biçimi (Sade Anlatım + Teknik Detay, P1/P2/P3, hassas kayıt) |
 | `standartlar/giris-alanlari-standardi.md` | Sayı ve kod girişleri: yanlış karakter yazılamaz, biçim yazarken kurulur |
 | `standartlar/arayuz-standardi.md` | Sahibin birden çok projede söylediği arayüz tercihleri (amber uyarı rengi yok); `~/.claude/CLAUDE.md` dosyasına kopyalanır |
+| `standartlar/ekran-dili-standardi.md` | Kullanıcının okuduğu her metnin ortak kuralları (ekran, PDF, e-posta, bildirim); hitap ve sözlük projenin rehberinde (`ornek/ses-rehberi.md`), yazma ve toplu tarama `skills/ekran-dili` becerisiyle; makineye kopyalanmaz |
 | `standartlar/en-kucuk-tam-degisiklik-standardi.md` | Kod yazarken işi eksiksiz bitiren en küçük değişiklik (Ponytail'den uyarlama); `~/.claude/CLAUDE.md` dosyasına kopyalanır |
 | `standartlar/sosyal-medya-olcu-standardi.md` | Instagram ve Facebook ölçüleri, güvenli bölgeler, göstermeden önce arayüz bindirmesiyle denetim; `~/.claude/CLAUDE.md` dosyasına kopyalanır |
 | `standartlar/kod-inceleme-kontrol-listesi.md` | Birleştirmeden önce sorulan sorular |

@@ -1,11 +1,12 @@
 # Belge — durum
 
-Son güncelleme: 2026-12-21
+Son güncelleme: 2027-01-02
 
 ## Açık
 
 Talepler `node quality/open-requests.js` çıktısından alındı (2026-11-08).
 
+- Talep #236 (ekran dili): sahip 2027-01-02'de yayını onayladı; hitap proje bazında, trade-kasa "sen", Pulmaca `site/sss.html` muaf. Belgeler (standart, karar kaydı) buna göre kapatıldı; beceride çelişki görülmedi, değişmedi. Commit, PR ve #236 yorumu Genel Müdür'de. Denetçi, kanca ve profil Yazılım Müdürü'nde; aynı PR'da olmalı. Çekirdek talebi açılmadı; SNN-Abacus-Core #82 aynı ihtiyacı taşıyor. Birleşince canlı kopya tazelenip makine için `node setup/setup-machine.js --uygula`.
 - Talep #167, #172, #177, #131, #178: karar kaydı 2026-11-10'da yazıldı (sahip vekâleti). Issue'lara yorum ve kapatma Genel Müdür'de. Kayıt: `GERI-BILDIRIM-KAYDI.md` en üst dört giriş.
 - Talep #178 kod işi: `quality/local-check.js` Jest çıktısını okuyup iki kapanış hatası ifadesinde kalsın. Yazılım Müdürü'nde.
 - Talep #198 (Müşteri İlişkileri): karar taslağı yazıldı (2026-11-13), commit, PR, issue yorumu ve kapatma Genel Müdür'de. Aile listesine SNN-Destek-Gundemi eklenmesi Ölçüm Müdürü'nde (listede yok, 2026-11-13). İsteğe bağlı ortak beceri (yönerge kalıbı ve sayım) ikinci proje birim kurarsa ayrı iş.
@@ -18,6 +19,7 @@ Talepler `node quality/open-requests.js` çıktısından alındı (2026-11-08).
 
 ## Sahip kararı bekleyen
 
+- Talep #236: ev kâğıdı satırı (kelime bütçesi). Gunum-Var, SNN-ihale-ozet ve SNN-Portfoy-Yonetimi hitabı o projelerin kendi oturumlarında sorulur.
 - Talep #198: "panele gitmek zorunlu değil" daraltması (talep her kullanıcıya dönük içerik panele gitsin diyordu; ≈840 bin parça/içerik). Seçenekler Genel Müdür raporunda. Kaynak: `GERI-BILDIRIM-KAYDI.md` en üst giriş.
 - Ortak müdür adları tablosunda bir görev çakışması (ayrım kararlaştırılmadı): Pazarlama ile Yayın (Gunum-Var'da ikisinde de mağaza metni ve landing sitesi). Kaynak: `standartlar/ekip-duzeni-standardi.md`, "Karışabilecek çiftler".
 

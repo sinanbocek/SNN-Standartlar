@@ -116,6 +116,14 @@ jobs:
         run: node hooks/test/stop-debt-push.test.js
         env:
           SNN_STANDARTLAR: ${{ github.workspace }}
+      - name: Ekran dili taraması testleri
+        run: node quality/test/ui-text-scan.test.js
+      - name: Ekran dili uyarı kipi testleri
+        run: node quality/test/ui-text-warn.test.js
+      - name: Ekran dili iş sonu kapısı testleri
+        run: node quality/test/ui-text-gate.test.js
+      - name: Ekran dili uyarı bekçisi testleri
+        run: node hooks/test/guard-ui-text.test.js
       - name: Kanca sözdizimi
         run: for f in hooks/*.js hooks/lib/*.js; do node --check "$f"; done
       - name: Bu PR'da eklenen satırlarda gizli anahtar (kendi kendini tarama)

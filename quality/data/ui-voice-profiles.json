@@ -1,0 +1,24 @@
+{
+  "_description": "Ekran dili denetçisinin proje profilleri. Anahtar: depo klasör adı (family-projects.json 'dir').",
+  "_fields": "address: \"sen\" | \"siz\" | null · terms: [{ avoid, use }] · protected: denetlenmeyen metinler · exclude: yol kalıpları (*, **) · ownChecker: true ise ortak denetçi çalışmaz",
+  "_override": "Proje kökündeki .snn-ekran-dili.json dosyasının alanları buradakinden önce gelir.",
+  "_decision": "2027-01-02 sahip: trade-kasa \"sen\"; Pulmaca site/sss.html dokunulmaz (\"siz\" kalır, taranmaz). null olanların hitabı projenin kendi oturumunda karara bağlanır (.snn-ekran-dili.json). Listede olmayan proje: address null, çekirdek kurallar.",
+  "profiles": {
+    "GHS-Panel": { "address": "siz" },
+    "Naturapan-Web-Sitesi": { "address": "siz" },
+    "SNN-Piyasa-Core": { "address": "siz" },
+    "SNN-Ihale-Maliyet-Teklif-Yonetimi": { "address": "siz" },
+    "SNN-Siparis": { "address": "siz" },
+    "SNN-UI": { "address": "siz", "exclude": ["playground/**"] },
+    "SNN-Yonetici-Ozeti": { "address": "siz" },
+    "SNN-Proje-ve-Nakit-Akis-Yonetimi": { "address": "siz" },
+    "SNN-Games-Pulmaca": { "address": "sen", "exclude": ["magaza/**", "kitap/**", "site-yayin/**", "site/sss.html"] },
+    "SNN-Games-Umi": { "address": "sen" },
+    "Gunum-Var": { "address": null },
+    "trade-kasa": { "address": "sen" },
+    "SNN-Portfoy-Yonetimi": { "address": null },
+    "SNN-ihale-ozet": { "address": null },
+    "SNN-Standartlar": { "exclude": ["quality/**", "hooks/**", "setup/**", "debt-sync/**", "core/**"] },
+    "Furkan-Ambalaj-Teklif": { "ownChecker": true }
+  }
+}

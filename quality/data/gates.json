@@ -164,6 +164,18 @@
       "module": "quality/session-lines.js",
       "vaka": "2026-09-29: kota olcumu 2026-09-23'ten beri haftalik kosuyordu ama sonucu yalniz akis ozetine yaziyordu. Gizli depolar 19 Eylul'de 2.045 dk'ya ulasti (gidis ~3.229), 23-24 Eylul yine 686 dk yandi; kimse gormedi. Acilis satiri o gun uyari verirdi.",
       "test": "19 Eylül: gidiş sınırı aşıyor → uyarı"
+    },
+    {
+      "id": "ekran-dili-uyari",
+      "module": "quality/ui-text-warn.js",
+      "vaka": "2026-12-28: proje sahibi, kullanicinin gordugu butun metinlerin her projede anlasilir Turkce olmasini istedi; kural yalniz Furkan-Ambalaj-Teklif projesinde denetleniyordu. SNN-ihale-ozet isci mesajlari \"siz\" deyip \"yeniden baslatabilirsin\" diyor, hicbir kapi gormuyor. UYARI kipi: engellemez.",
+      "test": "yalnız eklenen satır bildirilir"
+    },
+    {
+      "id": "ekran-dili-kapi",
+      "module": "quality/ui-text-gate.js",
+      "vaka": "2026-12-28: proje sahibi \"Bunu sadece kurallar setine koymamiz yetmez. Ayni zamanda hook ile denetleme de yapmamiz lazim\" dedi; yazim uyarisi gorulup gecilebiliyordu. Kapi yalniz kesin kurallari (hitap, sozluk, uc nokta, uzun cizgi, cift bosluk) ajanin o iste ekledigi metinde durdurur.",
+      "test": "commit edilen hatalı metin de durdurur"
     }
   ]
 }

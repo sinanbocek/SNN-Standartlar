@@ -119,6 +119,8 @@ Projenin kendi kuralı varsa o önce gelir (§1'deki renk kararıyla aynı).
 
 **Ölçülmedi:** kuralın sahibin ekran düzeltme sayısını azaltıp azaltmadığı. Sahip notları proje belleklerinden bellek derleme görevinin raporuyla (`docs/bellek-derleme/2026-12-14.md`) alındı; bu işte proje notlarının kendisi açılmadı. "Karmaşık" ya da "kalabalık" için makineyle ölçü yok; bitti ölçütü ajanın okumasına dayanır.
 
+**Yazının dili:** bu bölüm yazının miktarını düzenler; ne dendiği ve nasıl dendiği `ekran-dili-standardi.md` içindedir (#236).
+
 <!-- kullanici-talimati:basla -->
 # Arayüz tercihleri
 
