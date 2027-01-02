@@ -87,6 +87,9 @@ console.log('— proje adı');
 const family = [{ repo: 'globalhedef/global-hedef-web-platform', dir: 'GHS-Panel' }];
 expect('depo adresinden bulunur', profiles.projectName({ originUrl: 'https://github.com/globalhedef/global-hedef-web-platform.git', mainDir: '/x/agent-1' }, family), 'GHS-Panel');
 expect('adres yoksa ana klasör adı', profiles.projectName({ originUrl: '', mainDir: '/x/SNN-UI' }, family), 'SNN-UI');
+const pulmaca = require('../data/ui-voice-profiles.json').profiles['SNN-Games-Pulmaca'];
+expect('Pulmaca SSS sayfası taranmaz', scan.isScanned('site/sss.html', pulmaca.exclude), false);
+expect('Pulmaca öteki site sayfaları taranır', scan.isScanned('site/index.html', pulmaca.exclude), true);
 expect('projenin dosyası önce gelir', profiles.mergeProfile({ address: 'siz', exclude: ['a/**'] }, { address: 'sen' }).address, 'sen');
 
 console.log('— git üzerinde');

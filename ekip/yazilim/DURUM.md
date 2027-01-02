@@ -1,10 +1,10 @@
 # Yazılım — durum
 
-Son güncelleme: 2026-12-28
+Son güncelleme: 2027-01-02
 
 ## Açık
 
-Ekran dili: hatırlatma, iş sonu kapısı, yeni metin listesi ve veritabanı iletisi yazıldı (aşağıda), commit/PR bekliyor. Açık uçlar: kanca makineye `setup-machine.js --uygula` ve beş olaylık settings.json kaydıyla gelir (sahip); kurmadan önce Pulmaca SSS sayfasının hitap kararı gerekiyor; standart ve beceri metni "yalnız uyarı" diyor (Belge).
+Ekran dili: hatırlatma, iş sonu kapısı, yeni metin listesi ve veritabanı iletisi yazıldı (aşağıda), commit/PR bekliyor. Açık uçlar: kanca makineye `setup-machine.js --uygula` ve beş olaylık settings.json kaydıyla gelir (sahip); standart ve beceri metni "yalnız uyarı" diyor (Belge).
 
 Kütük senkronu yeniden deneme kodu yazıldı (aşağıda), commit/PR bekliyor. Aile listesi adımı iki düzeltmesi yazıldı (aşağıda), commit/PR bekliyor. Ayrıca talep #178 kodu yazıldı; commit/PR Genel Müdür'de bekliyor. Talebin kaydı Belge'de.
 
@@ -14,6 +14,7 @@ Yok.
 
 ## Biten (son 10)
 
+- 2027-01-02 · Ekran dili sahip kararları: trade-kasa "sen"; Pulmaca `site/sss.html` taranmaz ("siz" kalır); hitabı kararsız projede hatırlatma "önce sahibe sor, cevabı `.snn-ekran-dili.json` dosyasına yaz" der. 4 ekran dili test dosyası ve kod dili taraması yeşil, sabotajda 2 test kırmızı. Hitap uyarısı (origin ana dal): Pulmaca 2, trade-kasa 1. Commit Genel Müdür'de.
 - 2026-12-28 · Ekran dili iş sonu kapısı ve baştan hatırlatma (sahip: "hook ile denetleme de lazım"). `quality/ui-text-gate.js`, `ui-text-warn.js` (hatırlatma), `hooks/guard-ui-text.js` beş olay. Durduran: hitap, sozluk, uc-nokta, uzun-cizgi, cift-bosluk; yalnız bu ajanın yazdığı yeni metinde. Göç iletisi (`raise exception`) yalnız uyarı. `--new-texts` eklendi. Aile ölçümü 673 (hitap 45'ten 37'ye; 8 yanlış alarm giderildi). 51 test dosyası yeşil, 5 sabotaj kırmızı.
 - 2026-12-28 · Ekran dili ortak denetçisi, UYARI kipi (Furkan-Ambalaj-Teklif denetçisinden aileye taşındı). `quality/ui-text-{extract,rules,profile,scan,warn}.js`, `quality/vendor/babel-parser.js` (7.29.9), `quality/data/ui-voice-profiles.json`, `hooks/guard-ui-text.js` (PostToolUse, engellemez), `setup-machine.js` REGISTRY, `gates.json` `ekran-dili-uyari`. CLI: `node quality/ui-text-scan.js <klasör> [--json] [--diff <ref>]`. Aile ölçümü (origin/main): 681 uyarı (uc-nokta 236, uzun-cizgi 127, teknik-sozcuk 121, uzun-cumle 74, kacamak-hata 60, hitap 45, yuklemsiz 18). 50 test dosyası, kapı defteri ve kod dili taraması yeşil; 6 sabotajda kırmızı görüldü. Kanca 270-420 ms. Commit/PR Genel Müdür'de bekliyor.
 - 2026-12-06 · Ev kâğıdı toplam kelime sınırı 1200 → 1250 (Talep #221, `setup/test/setup-machine.test.js`, tek dosya, tek sınır). Vaka: bağımsız kod denetimi satırı (29 kelime) toplamı 1199'dan 1228'e çıkardı, sahip kararıyla ev kâğıdına girdi. Önce kırmızı (1 test: "toplam talimat 1200 kelimeden kısa"), sonra yeşil. Sabotaj (sınır 1228): aynı test kırmızı, 1250'ye dönünce yeşil. Bölüm başına 400 sınırı değişmedi. Kod ve testte başka 1200 sınırı yok (`setup/`, `quality/`, `hooks/`, `core/`, `debt-sync/` tarandı). Bütün testler, kod dili taraması ve kapı defteri yeşil. Commit/PR Genel Müdür'de bekliyor.

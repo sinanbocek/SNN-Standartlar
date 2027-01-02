@@ -2,7 +2,7 @@
 
 **Ekran dili:** bir uygulamayı kullanan kişinin okuduğu, gördüğü ya da başkasına yolladığı her yazı. Amaç, o kişinin yazıyı ilk okumada anlaması ve ne yapacağını bilmesidir.
 
-Talep #236. Yön sahipçe kabul edildi (2026-12-28). Bu metni sahip henüz görmedi: **taslak, yayın onayı bekliyor.**
+Talep #236. Yön sahipçe kabul edildi (2026-12-28). Yayın kararı: sahip, 2027-01-02.
 
 Üç komşu konu burada yazılmaz:
 
@@ -96,7 +96,20 @@ Her projenin iki küçük dosyası olur:
 | SNN-Portfoy-Yonetimi | 11 | 157 |
 | trade-kasa | 8 | 8 |
 
-Taranan öteki projeler tutarlıydı. Bu dört projenin hitabı **sahip kararı bekliyor**; karar verilmeden metinleri toplu değiştirilmez.
+Taranan öteki projeler tutarlıydı.
+
+**Hitap toplu değil, proje bazında kararlaştırılır** (sahip, 2027-01-02: bazı işlerde "sen", bazılarında "siz").
+
+| Proje | Karar (2027-01-02) |
+|---|---|
+| trade-kasa | "sen" |
+| Gunum-Var, SNN-ihale-ozet, SNN-Portfoy-Yonetimi | Her projenin kendi oturumunda alınır |
+
+**Karar yokken:**
+
+- Hatırlatma, Claude'a önce sahibe sormasını ve cevabı `.snn-ekran-dili.json` dosyasına yazmasını söyler.
+- Claude soramıyorsa dosyadaki hitabı sürdürür.
+- Hitap denetlenmez ve metinler toplu değiştirilmez.
 
 ## Cümle kuran kod: çekirdek
 
@@ -107,9 +120,10 @@ Bazı cümleler kodda kurulur ("18 Aralık'ta basıldı"). Ek elle yazılırsa y
 | Numara ya da ad + ek | Çekirdekte var: `text.properNounSuffix` |
 | Sayı + ek | Çekirdekte var: `text.suffix` |
 | "1, 3 ve 5" listesi | Çekirdekte var: `text.join` |
-| Cümle içi tarih ve saat ("dün 14:01'de") | Çekirdekte yok. Furkan-Ambalaj-Teklif'te `datePhrase` ve `momentPhrase` yukarıdaki işlevlerin üstüne yazılı. |
+| Tarih ya da saat + ek ("18 Aralık'ta", "dün 14:01'de") | Çekirdekte var: `text.properNounSuffix`. Ölçüldü (2027-01-02, sürüm 5.0.0). İki kusur: tam saatte "14:00'da" der (doğrusu "14:00'te"); yalın "dün" için "dün'e" der (doğrusu "düne"). |
+| Yılı yalnız farklıysa yazan tarih ("18 Aralık", "18 Aralık 2025") | Çekirdekte yok. Açık talep: SNN-Abacus-Core #82. O gelene kadar Furkan-Ambalaj-Teklif'teki `datePhrase` örnek alınır. |
 
-Son satır çekirdek adayıdır. **Talep henüz açılmadı; sahip onayı gerekir.** Yerleştirme sınavı (çekirdeğin `AI-RULES.md` §4.1'i: başka bir alandaki uygulama aynen kullanabilir mi) bu işte uygulanmadı.
+Yeni talep açılmadı: sahip onayladı (2027-01-02), ama ölçüm #82'nin aynı ihtiyacı 2026-12-02'den beri taşıdığını gösterdi.
 
 Ses rehberi ve denetçi çekirdeğe girmez: çekirdek uygulama çalışırken yüklenen koddur ve §4.1 sınavına bağlıdır.
 
@@ -163,7 +177,9 @@ Durduran kurallar (son koşu; "—" = bildirilmedi):
 | `uzun-cizgi` | 127 | 60 | 1 | 2 |
 | `cift-bosluk`, `sozluk` | 0 | — | — | — |
 
-`hitap` düzeltmeden önce 45 bulguda 8 yanlış alarm veriyordu. Kalan 37 bulgunun 30'u SNN-Games-Pulmaca `site/sss.html` dosyasındadır: sayfa "siz" der, profil "sen". **Sahip kararı bekliyor.**
+`hitap` düzeltmeden önce 45 bulguda 8 yanlış alarm veriyordu. Kalan 37 bulgunun 30'u SNN-Games-Pulmaca `site/sss.html` dosyasındadır: sayfa "siz" der, profil "sen".
+
+**Not (sahip, 2027-01-02):** bu sayfa "siz" kalır ve denetimden muaftır. Tablodaki sayılar karardan önceki ölçümdür; yeniden ölçülmedi.
 
 Yalnız uyaran kurallar (bulgu sayısı 683'lük, okuma 681'lik önceki koşudan; kural başına en çok 15 bulgu okundu):
 
@@ -174,7 +190,7 @@ Yalnız uyaran kurallar (bulgu sayısı 683'lük, okuma 681'lik önceki koşudan
 | `kacamak-hata` | 60 | 4 | 3 | 8 |
 | `yuklemsiz` | 18 | 10 | 1 | 4 |
 
-En zayıf uyarı `kacamak-hata`: metnin ekrana mı kayda mı gittiği tek satırdan her zaman anlaşılmıyor. Hitabı kararsız dört projede `hitap` çalışmaz. Kaçırılan metinler ölçülmedi.
+En zayıf uyarı `kacamak-hata`: metnin ekrana mı kayda mı gittiği tek satırdan her zaman anlaşılmıyor. Ölçüm sırasında hitabı kararsız dört projede `hitap` çalışmadı; 2027-01-02'den beri kararsız üç proje kaldı. Kaçırılan metinler ölçülmedi.
 
 **Gerçek oturum denemesi (2026-12-28, geçici depo, Haiku):** beş kanca olayı da çalıştı; ayrı çalışma kopyasındaki alt ajan da bitişte durduruldu. Aynı iş (8 fatura iletisi) ikişer kez yazdırıldı. Kancasız iki denemede de "sunucu" ekrana girdi ve yetki iletisi ne yapılacağını söylemedi; kancalı iki denemede bunlar olmadı. Kancalı birinde "Beklenmeyen bir sorun oluştu" yine yazıldı. Örnek küçüktür, oran çıkarılamaz.
 

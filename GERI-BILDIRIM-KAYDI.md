@@ -33,10 +33,10 @@ Bunlar `standartlar/olcum-standardi.md`'nin talep tarafındaki karşılığıdı
 
 ## Kararlar
 
-### 2026-12-28 · Ekran dili: kullanıcının okuduğu metin için ortak standart, proje profili ve beceri (#236) — **KABUL (yön: sahip, 2026-12-28; metin taslak, yayın onayı bekliyor)**
+### 2026-12-28 · Ekran dili: kullanıcının okuduğu metin için ortak standart, proje profili ve beceri (#236) — **KABUL (yön: sahip, 2026-12-28; yayın: sahip, 2027-01-02)**
 
 - **Kimden:** haftalık bellek derleme görevi (2026-12-28) ve aynı gün proje sahibinin isteği. Tür: yeni-kural.
-- **Sahibin isteği (özet):** bir projede yapılan ses rehberi öteki projelerde de paket olarak kullanılsın; arayüzde kullanıcının gördüğü bütün metinler buna göre şekillensin; belki bir kısmı SNN-Abacus-Core'a konsun; amaç insanların anlayacağı metinleri mümkün olduğunca otomatik üretmek. Sahip ayrıntılı metni **henüz görmedi**.
+- **Sahibin isteği (özet):** bir projede yapılan ses rehberi öteki projelerde de paket olarak kullanılsın; arayüzde kullanıcının gördüğü bütün metinler buna göre şekillensin; belki bir kısmı SNN-Abacus-Core'a konsun; amaç insanların anlayacağı metinleri mümkün olduğunca otomatik üretmek. Giriş yazıldığında sahip ayrıntılı metni görmemişti; yayın kararı aşağıdadır.
 - **Dört şart:**
   1. Gerçek olay: **TUTTU.** Furkan-Ambalaj-Teklif 2026-12-22 ve 12-24 (ekran cümlesi programın işleyişini anlatıyordu; yarım uyarı cümleleri); SNN-Ihale-Maliyet-Teklif-Yonetimi 2026-09-15 (anlaşılmayan başlık); SNN-Siparis 2026-09-25 (terimler sahibin diline çevrildi). En güçlü vaka Furkan'dır; öteki ikisi terim düzeltmesidir.
   2. Ölçülmüş çıktı: **KISMEN.** Ekran yazısının diliyle ilgili kural yoktu: `iletisim-standardi.md` yalnız sohbeti, `arayuz-standardi.md` §3 yalnız yazının miktarını kapsar; `snn-metin-yazari` becerisi uygulama ekranını dışarıda bırakır. Hitap sayımı (2026-12-28, `origin/main`, cümle sayısı, kaba desenle): dört projede "sen" ve "siz" karışık (tablo standartta). Kuralların etkisi ölçülmedi.
@@ -46,11 +46,16 @@ Bunlar `standartlar/olcum-standardi.md`'nin talep tarafındaki karşılığıdı
   1. Ortak kural: yeni `standartlar/ekran-dili-standardi.md`. Talep `arayuz-standardi.md` içine bölüm önermişti; ayrı standart seçildi, çünkü kapsam PDF, e-posta, bildirim ve veritabanı iletisine uzanıyor. §3 sonuna yönlendirme ve kontrol listesine bir madde eklendi.
   2. Proje profili: `docs/ses-rehberi.md` (şablon `ornek/ses-rehberi.md`) ve makine ayarı (aile profilleri `quality/data/ui-voice-profiles.json`, projenin `.snn-ekran-dili.json` dosyası önce gelir). Hitabı ve sözlüğü proje belirler; çelişkide proje kuralı önce gelir; bir uygulamada iki hitap karışmaz.
   3. Beceri: `skills/ekran-dili` (yazma ve toplu tarama; toplu değişiklik sahip onayından sonra). Sosyal medya ve tanıtım `snn-metin-yazari` becerisinde kalır.
-- **Çekirdek (daraltıldı):** yalnız cümle kuran işlevler çekirdeğe aday; rehber ve denetçi girmez (çalışma zamanı kodu, `AI-RULES.md` §4.1). Kod okunarak görüldü (2026-12-28): numara + ek, sayı + ek ve liste birleştirme çekirdekte **zaten var** (`text.properNounSuffix`, `text.suffix`, `text.join`). Geriye yalnız cümle içi tarih ve saat işlevi aday kalıyor. **Çekirdek talebi açılmadı; sahip onayı gerekir.**
+- **Çekirdek (daraltıldı):** yalnız cümle kuran işlevler çekirdeğe aday; rehber ve denetçi girmez (çalışma zamanı kodu, `AI-RULES.md` §4.1). Kod okunarak görüldü (2026-12-28): numara + ek, sayı + ek ve liste birleştirme çekirdekte **zaten var** (`text.properNounSuffix`, `text.suffix`, `text.join`). Cümle içi tarih ve saat eki de çekirdekte var (ölçüldü 2027-01-02, 5.0.0); eksik olan yılsız tam tarih biçemi SNN-Abacus-Core #82'de zaten açık.
 - **İkinci sahip kararı (2026-12-28): kural metni yetmez, kanca da denetlesin.** Sahip: "Bunu sadece kurallar setine koymamız yetmez. Aynı zamanda hook ile denetleme de yapmamız lazım"; paketin bunu kapsamadığını görünce "Ekle". Sonuç, dört aşama: açılışta hatırlatma, yazarken uyarı, iş sonu kapısı, yeni metin listesi (`--new-texts`). Kapı yalnız ajanın yazdığı yeni metinde durdurur: `hitap` (profilde karar varsa), `sozluk`, `uc-nokta`, `uzun-cizgi`, `cift-bosluk`; ötekiler uyarıdır. İzin yorumu kapıyı açar.
 - **Makine denetimi (kod Yazılım Müdürü'nde):** aile ölçümü 673 uyarı; durduran kurallarda okunan örnek ve yanlış alarm sayıları standartta. Sınırlar: kabuk komutuyla yazılan dosya görünmez; ilk dokunuştan önceki commit'siz satır yeni sayılır; aynı bitişte ikinci kez durdurmaz; anlam ve ton görülmez. Gizlilik ve koşul metinlerinde hitap ve teknik sözcük uyarısı verilmez; standartta "siz" ayrık durumu olarak yazıldı.
 - **Ev kâğıdı:** değişmedi (kelime bütçesi dolu).
-- **Sahip kararı bekleyen:** metnin yayını; dört projenin hitabı; SNN-Games-Pulmaca `site/sss.html` sayfasının hitabı; çekirdek talebi; ev kâğıdı satırı.
+- **Sahip kararları (2027-01-02):**
+  1. Paket yayına alınıyor.
+  2. Hitap toplu değil, proje bazında kararlaştırılır ("bazı işlerde sen, bazılarında siz"). trade-kasa "sen". Gunum-Var, SNN-ihale-ozet ve SNN-Portfoy-Yonetimi kararı kendi oturumlarında alınır. Karar yokken hatırlatma Claude'a önce sahibe sormasını ve cevabı `.snn-ekran-dili.json` dosyasına yazmasını söyler; soramıyorsa dosyadaki hitabı sürdürür. Karar alınana kadar hitap denetlenmez.
+  3. SNN-Games-Pulmaca `site/sss.html` "siz" kalır, denetimden muaftır.
+  4. SNN-Abacus-Core'a cümle içi tarih ve saat talebi onaylandı. Açılmadı: ölçüm #82 ile tekrar olacağını gösterdi.
+- **Sahip kararı bekleyen:** ev kâğıdı satırı.
 - **Ölçülmedi:** sahip düzeltmelerinin azalıp azalmadığı; kullanıcıların anlayışı; madde 3–13'ün Furkan dışındaki karşılığı.
 
 

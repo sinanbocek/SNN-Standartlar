@@ -1,6 +1,6 @@
 # Pano
 
-Son güncelleme: 2026-12-30
+Son güncelleme: 2027-01-02
 
 **Kısa cevap:** Dört talep kabul edildi (sahip, 2026-12-21): #233 sorular seçenekli soru kartıyla sorulur, #228 işe başlamadan açık PR ve birleşmemiş dala bakılır, #229 görsel değişiklik hedef ölçüde görülür, #231 ekran sade olur. Metinler `iletisim-standardi.md`, `es-zamanli-calisma-standardi.md`, `arayuz-standardi.md`; ev kâğıdına iki satır girdi (1249/1250 kelime, bütçe dolu). Sahip makinede ev kâğıdını uygulayacak.
 
@@ -20,13 +20,15 @@ Yok.
 
 ### Karar
 
-- #236 ekran dili paketi hazır (standart, şablon, beceri, denetçi, baştan hatırlatma, iş sonu kapısı), yalnız yerel dalda (`feat/ekran-dili-paketi`). Sahip kararı 2026-12-30: yayın 1 Ocak 2027'yi bekler. Açık kararlar: dört projenin hitabı (Gunum-Var, SNN-ihale-ozet, SNN-Portfoy-Yonetimi, trade-kasa), Pulmaca SSS sayfasının hitabı, çekirdeğe tarih cümlesi talebi.
+Yok.
 
 ### Elle
 
-- Ev kâğıdını makineye uygula (#228/#229/#231/#233 PR'ı birleşip canlı kopya tazelenince): `node setup/setup-machine.js --uygula`
+- Makineye uygula (#236 ve #228/#229/#231/#233; canlı kopya tazelenince): `node setup/setup-machine.js --uygula`. Ekran dili bekçisi için `settings.json` kaydı da gerekir (`ornek/claude-settings-hooks.json`, beş olay).
 
 ## Son bitenler
+
+- 2027-01-02 · #236 ekran dili paketi kabul ve yayın (sahip): standart, proje şablonu, `ekran-dili` becerisi, denetçi, baştan hatırlatma, iş sonu kapısı. Hitap proje bazında: trade-kasa "sen"; Gunum-Var, SNN-ihale-ozet ve SNN-Portfoy-Yonetimi kendi oturumunda. Kapının gerçek işlerdeki haksız durdurma sayısı ölçülmedi.
 
 - 2026-12-21 · #228, #229, #231, #233 kabul (sahip kararı). #233'ün ilk metni "bir mesajda tek soru" idi; sahip düzeltti: birden çok soru seçenekli kartlarla sorulur. #228 yalnız metin, bekçi yapılmadı. Ev kâğıdı 1228 → 1249 kelime (sınır 1250); sonraki ekleme kısaltma ya da sınır kararı ister. Etki ölçülmedi.
 

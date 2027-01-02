@@ -28,7 +28,9 @@ function reminderText({ address = null, terms = [], ownChecker = false }, { guid
     '- Gündelik sözcük kullan; "sunucu", "veritabanı" yazma.',
     '- Uyarı ve bilgi cümlesi yüklemle biter; hata ne oldu, ne yapılacak der.',
     '- En çok 20 sözcük; üç nokta tek karakter (…); cümle ortasında uzun çizgi yok.',
-    address ? `Hitap: "${address}". Karıştırma.` : 'Hitap kararı yok: dosyada kullanılan hitabı sürdür.',
+    address
+      ? `Hitap: "${address}". Karıştırma.`
+      : 'Hitap kararı yok. Ekran metni yazacaksan önce sahibe sor ("sen" mi "siz" mi); cevabı proje kökündeki .snn-ekran-dili.json dosyasına {"address": "..."} olarak yaz. Soramıyorsan (alt ajan) dosyadaki hitabı sürdür.',
     ...(guide ? [`Ses rehberi (önce oku): ${guide}`] : []),
   ];
   const pairs = [];

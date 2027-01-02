@@ -47,6 +47,10 @@ const full = warning.reminderText({ address: 'siz', terms }, { guide: 'docs/ses-
 expect('hitap, rehber ve liste isteği var', ['"siz"', 'docs/ses-rehberi.md', 'liste olarak yaz', '"ekran-dili-izin" yorumlarını'].every((s) => full.includes(s)), true);
 expect('uzun sözlükte bile kısa kalır', warning.wordCount(full) <= warning.MAX_WORDS, true);
 expect('sözlük terimi girer', full.includes('"eski ad 0" yerine "yeni ad 0"'), true);
+const undecided = warning.reminderText({ terms }, { guide: 'docs/ses-rehberi.md' });
+expect('hitap kararı yoksa sahibe sorulur ve cevap dosyaya yazılır', ['önce sahibe sor', '"sen" mi "siz" mi', '.snn-ekran-dili.json', '{"address": "..."}', 'Soramıyorsan (alt ajan) dosyadaki hitabı sürdür'].every((s) => undecided.includes(s)), true);
+expect('soru cümlesiyle de kısa kalır', warning.wordCount(undecided) <= warning.MAX_WORDS, true);
+expect('hitap kararı varsa soru yok', full.includes('sahibe sor'), false);
 expect('kendi denetçisi olan projede rehberine yönlendirir', warning.reminderText({ ownChecker: true }, { guide: 'docs/ses-rehberi.md' }).includes('kendi ses rehberine'), true);
 expect('ekran metni olan projede hatırlatır', warning.reminderFor(root).includes('[ekran dili]'), true);
 write('.snn-ekran-dili.json', '{ "exclude": ["**"] }');
